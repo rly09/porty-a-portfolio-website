@@ -18,12 +18,15 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS_DIR = os.path.join(PROJECT_ROOT, "data", "posts")
 
 OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_MODEL = "dots-studio/dots-3-note-preview:free"
-# Fallback free models in priority order (if primary is unavailable)
+DEFAULT_MODEL = "google/gemma-4-31b-it:free"
+# Fallback free models in priority order (if primary is unavailable or returns invalid output)
 FREE_MODEL_FALLBACKS = [
-    "dots-studio/dots-3-note-preview:free",
-    "poolside/laguna-s-2.1:free",
+    "google/gemma-4-31b-it:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "z-ai/glm-5.3:free",
+    "meta/muse-ember-1.1:free",
     "nvidia/nemotron-3.5-lightning:free",
+    "openrouter/free",
 ]
 
 PROJECT_CONTEXT = """
@@ -84,20 +87,136 @@ def format_today_date():
     day = now.day
     return now.strftime(f"%B {day}, %Y")
 
+def extract_json_object(raw_content):
+    """Extracts the outermost JSON object from a model response string."""
+    cleaned = raw_content.strip()
+    if "```" in cleaned:
+        cleaned = re.sub(r"^```(?:json)?\s*\n?", "", cleaned, flags=re.MULTILINE)
+        cleaned = re.sub(r"\n?```\s*$", "", cleaned, flags=re.MULTILINE)
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        cleaned = cleaned[start:end + 1]
+    return cleaned.strip()
+
+
+def parse_and_validate_post(raw_content, existing_titles, next_id, today_formatted):
+    """Parses raw model output and validates it against the portfolio Post schema."""
+    if not raw_content or not raw_content.strip():
+        raise ValueError("Model returned empty content.")
+
+    cleaned_json_str = extract_json_object(raw_content)
+    try:
+        post_data = json.loads(cleaned_json_str)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"Failed to parse JSON response: {e}") from e
+
+    if not isinstance(post_data, dict):
+        raise ValueError("Generated JSON root must be an object.")
+
+    for field in ("title", "excerpt"):
+        value = post_data.get(field)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Generated post '{field}' must be a non-empty string.")
+        post_data[field] = value.strip()
+
+    content = post_data.get("content")
+    if not isinstance(content, list) or len(content) == 0:
+        raise ValueError("Generated post 'content' must be a non-empty list of blocks.")
+
+    normalized_blocks = []
+    for idx, block in enumerate(content):
+        if not isinstance(block, dict) or "type" not in block or "text" not in block:
+            raise ValueError(f"Content block at index {idx} is invalid: {block}")
+        block_type = str(block["type"]).strip().lower()
+        if block_type in ("h1", "h2", "h4"):
+            block_type = "h3"
+        if block_type not in ("p", "h3", "blockquote"):
+            raise ValueError(f"Invalid block type '{block['type']}' at index {idx}.")
+        text = block["text"]
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError(f"Content block at index {idx} has empty text.")
+        cleaned_block = {"type": block_type, "text": text.strip()}
+        if block_type == "blockquote" and isinstance(block.get("author"), str) and block["author"].strip():
+            cleaned_block["author"] = block["author"].strip()
+        normalized_blocks.append(cleaned_block)
+
+    post_data["content"] = normalized_blocks
+
+    # Duplicate title safety check
+    generated_title_lower = post_data["title"].lower()
+    for existing_title in existing_titles:
+        if generated_title_lower == existing_title.lower():
+            raise ValueError(f"Generated title '{post_data['title']}' duplicates an existing title.")
+
+    # Enforce canonical ID and today's date
+    post_data["id"] = next_id
+    post_data["date"] = today_formatted
+    return post_data
+
+
+def request_model_completion(headers, model, messages):
+    """Calls OpenRouter chat completions, retrying once without optional params on HTTP 400."""
+    base_payload = {
+        "model": model,
+        "messages": messages,
+        "temperature": 0.7,
+        "max_tokens": 4000,
+    }
+    preferred_payload = {
+        **base_payload,
+        "response_format": {"type": "json_object"},
+        "include_reasoning": False,
+        "reasoning": {"exclude": True},
+    }
+
+    for idx, payload in enumerate((preferred_payload, base_payload)):
+        req = urllib.request.Request(
+            OPENROUTER_API_URL,
+            data=json.dumps(payload).encode("utf-8"),
+            headers=headers,
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as response:
+                res_body = response.read().decode("utf-8")
+                res_json = json.loads(res_body)
+                if "error" in res_json:
+                    err_msg = res_json["error"].get("message", str(res_json["error"]))
+                    raise RuntimeError(f"API error: {err_msg}")
+                choices = res_json.get("choices") or []
+                if not choices:
+                    raise RuntimeError("API response contained no choices.")
+                message = choices[0].get("message") or {}
+                content = message.get("content")
+                if not isinstance(content, str) or not content.strip():
+                    raise RuntimeError("Model returned empty or null message content.")
+                return content.strip()
+        except urllib.error.HTTPError as e:
+            err_text = e.read().decode("utf-8", errors="ignore")
+            # Retry with minimal payload only if provider rejected optional parameters with 400
+            if e.code == 400 and idx == 0:
+                print(f"  Model {model} rejected optional parameters (HTTP 400); retrying with base payload...")
+                continue
+            raise RuntimeError(f"HTTP {e.code}: {err_text[:300]}") from e
+
+    raise RuntimeError(f"Model {model} failed without a response.")
+
+
 def main():
     api_key = os.environ.get("OPENROUTER_API_KEY")
     if not api_key:
         print("Error: OPENROUTER_API_KEY environment variable is not set.", file=sys.stderr)
         sys.exit(1)
 
-    model_name = os.environ.get("OPENROUTER_MODEL", DEFAULT_MODEL)
-    # Build the ordered list of models to try
-    models_to_try = [model_name] + [m for m in FREE_MODEL_FALLBACKS if m != model_name]
+    env_model = os.environ.get("OPENROUTER_MODEL", "").strip()
+    model_name = env_model or DEFAULT_MODEL
+    # Build deduplicated ordered list of non-empty models to try
+    models_to_try = list(dict.fromkeys([model_name] + FREE_MODEL_FALLBACKS))
     today_formatted = format_today_date()
     today_iso = datetime.now().strftime("%Y-%m-%d")
 
     print(f"Starting daily blog post generation process for date: {today_formatted}")
-    print(f"Using Groq model: {model_name}")
+    print(f"Primary OpenRouter model: {model_name}")
 
     existing_posts = get_existing_posts()
     print(f"Found {len(existing_posts)} existing blog post(s).")
@@ -154,22 +273,16 @@ EXAMPLE of correctly filled-in output (your topic and content must be completely
 Now write a BRAND NEW original blog post with id={next_id} and date="{today_formatted}". Write real content — do NOT copy the example above. Output raw JSON only.
 """
 
-    payload = {
-        "model": model_name,
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a specialized JSON generator for technical blog posts. You output only strict, valid JSON matching the requested schema without any markdown formatting or explanations."
-            },
-            {
-                "role": "user",
-                "content": prompt.strip()
-            }
-        ],
-        "temperature": 0.7,
-        "max_tokens": 4000,
-        "include_reasoning": False  # Prevent reasoning models from dumping chain-of-thought into content
-    }
+    messages = [
+        {
+            "role": "system",
+            "content": "You are a specialized JSON generator for technical blog posts. You output only strict, valid JSON matching the requested schema without any markdown formatting or explanations."
+        },
+        {
+            "role": "user",
+            "content": prompt.strip()
+        }
+    ]
 
     headers = {
         "Content-Type": "application/json",
@@ -181,93 +294,25 @@ Now write a BRAND NEW original blog post with id={next_id} and date="{today_form
     print("Requesting blog post generation from OpenRouter API...")
 
     last_error = None
-    raw_content = None
+    post_data = None
     for attempt_model in models_to_try:
         print(f"Trying model: {attempt_model}")
-        payload["model"] = attempt_model
-        req = urllib.request.Request(OPENROUTER_API_URL, data=json.dumps(payload).encode("utf-8"), headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=60) as response:
-                res_body = response.read().decode("utf-8")
-                res_json = json.loads(res_body)
-                # Check for model-level error embedded in response
-                if "error" in res_json:
-                    err_msg = res_json["error"].get("message", str(res_json["error"]))
-                    print(f"  Model {attempt_model} returned error: {err_msg}")
-                    last_error = err_msg
-                    continue
-                raw_content = res_json["choices"][0]["message"]["content"].strip()
-                print(f"  Success with model: {attempt_model}")
-                break
-        except urllib.error.HTTPError as e:
-            err_text = e.read().decode('utf-8', errors='ignore')
-            print(f"  Model {attempt_model} failed with HTTP {e.code}: {err_text[:200]}")
-            last_error = err_text
-            continue
+            raw_content = request_model_completion(headers, attempt_model, messages)
+            post_data = parse_and_validate_post(raw_content, existing_titles, next_id, today_formatted)
+            print(f"  Success with model: {attempt_model}")
+            break
         except Exception as e:
             print(f"  Model {attempt_model} failed: {e}")
             last_error = str(e)
             continue
 
-    if raw_content is None:
+    if post_data is None:
         print(f"Error: All models failed. Last error: {last_error}", file=sys.stderr)
         sys.exit(1)
 
-    # Robustly extract the JSON object from the response.
-    # Some reasoning models prepend thinking text before the JSON even with
-    # include_reasoning=False, so we find the first '{' and last '}'.
-    cleaned_json_str = raw_content
-    # Strip markdown code fences if present
-    if "```" in cleaned_json_str:
-        cleaned_json_str = re.sub(r"^```(?:json)?\n?", "", cleaned_json_str, flags=re.MULTILINE)
-        cleaned_json_str = re.sub(r"\n?```", "", cleaned_json_str)
-    # Extract the JSON object by finding outermost braces
-    start = cleaned_json_str.find("{")
-    end = cleaned_json_str.rfind("}")
-    if start != -1 and end != -1 and end > start:
-        cleaned_json_str = cleaned_json_str[start:end + 1]
-    cleaned_json_str = cleaned_json_str.strip()
-
-    # Parse and validate JSON structure
-    try:
-        post_data = json.loads(cleaned_json_str)
-    except json.JSONDecodeError as e:
-        print(f"Error: Failed to parse JSON response from Groq API: {e}", file=sys.stderr)
-        print(f"Raw Output:\n{raw_content}", file=sys.stderr)
-        sys.exit(1)
-
-    # Field validations
-    required_fields = ["id", "title", "excerpt", "date", "content"]
-    missing = [field for field in required_fields if field not in post_data]
-    if missing:
-        print(f"Error: Generated post JSON is missing required fields: {missing}", file=sys.stderr)
-        sys.exit(1)
-
-    if not isinstance(post_data["content"], list) or len(post_data["content"]) == 0:
-        print("Error: Generated post 'content' must be a non-empty list of blocks.", file=sys.stderr)
-        sys.exit(1)
-
-    # Validate each content block
-    for idx, block in enumerate(post_data["content"]):
-        if not isinstance(block, dict) or "type" not in block or "text" not in block:
-            print(f"Error: Content block at index {idx} is invalid: {block}", file=sys.stderr)
-            sys.exit(1)
-        if block["type"] not in ["p", "h3", "blockquote"]:
-            print(f"Error: Invalid block type '{block['type']}' at index {idx}.", file=sys.stderr)
-            sys.exit(1)
-
-    # Duplicate title safety check
-    generated_title = post_data["title"].strip()
-    for existing_title in existing_titles:
-        if generated_title.lower() == existing_title.lower():
-            print(f"Error: Generated title '{generated_title}' duplicates an existing title.", file=sys.stderr)
-            sys.exit(1)
-
-    # Ensure ID matches next_id
-    post_data["id"] = next_id
-
-    # Create post filename
-    slug = generate_slug(generated_title)
+    generated_title = post_data["title"]
+    slug = generate_slug(generated_title) or f"post-{next_id}"
     filename = f"{today_iso}-{slug}.json"
     output_path = os.path.join(POSTS_DIR, filename)
 
@@ -275,7 +320,7 @@ Now write a BRAND NEW original blog post with id={next_id} and date="{today_form
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(post_data, f, indent=2, ensure_ascii=False)
 
-    print(f"SUCCESS: Daily blog post successfully created!")
+    print("SUCCESS: Daily blog post successfully created!")
     print(f"Title: '{generated_title}'")
     print(f"File Path: {output_path}")
 
