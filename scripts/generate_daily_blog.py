@@ -308,8 +308,11 @@ Now write a BRAND NEW original blog post with id={next_id} and date="{today_form
             continue
 
     if post_data is None:
-        print(f"Error: All models failed. Last error: {last_error}", file=sys.stderr)
-        sys.exit(1)
+        print(
+            f"Warning: All models failed; skipping today's post. Last error: {last_error}",
+            file=sys.stderr,
+        )
+        sys.exit(0)
 
     generated_title = post_data["title"]
     slug = generate_slug(generated_title) or f"post-{next_id}"
