@@ -1,0 +1,61 @@
+{
+  "id": 67,
+  "title": "Why I Write Documentation Before Code",
+  "excerpt": "Documentation is usually treated as an afterthought, but writing it first forces you to design for the person who will actually use your code.",
+  "date": "December 19, 2026",
+  "content": [
+    {
+      "type": "p",
+      "text": "Most developers treat documentation like homework due at the end of a project. You build the feature, ship it, and then scramble to write a README or update a wiki before anyone notices it is missing. I have done this enough times to know that docs written after the fact are usually incomplete, inaccurate, or both."
+    },
+    {
+      "type": "h3",
+      "text": "Docs as a Design Tool"
+    },
+    {
+      "type": "p",
+      "text": "When I write documentation before code, I am not just explaining what I built. I am designing the interface between my code and the person who will consume it. Whether it is a Flutter package, a Next.js route handler, or a Supabase edge function, the act of describing inputs, outputs, and edge cases in plain English reveals flaws that a type system will not catch."
+    },
+    {
+      "type": "blockquote",
+      "text": "If you cannot explain how to use your code in a paragraph, you do not understand how it should be used yet.",
+      "author": "Roshan Lal Yogi"
+    },
+    {
+      "type": "p",
+      "text": "This is especially true for APIs. Writing the request and response shapes before implementing the endpoint forces you to think about error states, authentication boundaries, and versioning while they are still cheap to change."
+    },
+    {
+      "type": "h3",
+      "text": "The README-First Workflow"
+    },
+    {
+      "type": "p",
+      "text": "I start with a README for almost every new feature now. It contains the problem statement, the proposed solution, installation steps, and a few usage examples. If the documentation feels clunky to write, the API is probably clunky to use. That friction is a signal to simplify before I commit to a structure that will be harder to refactor later."
+    },
+    {
+      "type": "p",
+      "text": "In a recent Flutter project, I drafted the usage examples for a custom state management wrapper before writing the widget. By the time I opened the IDE, I already knew which methods needed to be public, which arguments were optional, and where the abstraction leaked. The code wrote itself because the design was already done."
+    },
+    {
+      "type": "h3",
+      "text": "Keeping Docs and Code Honest"
+    },
+    {
+      "type": "p",
+      "text": "Documentation rots when it is an afterthought because no one owns its accuracy. When docs are written first, they become a lightweight specification. I can write a test against the README examples and know immediately if the implementation diverges from the contract."
+    },
+    {
+      "type": "p",
+      "text": "This does not mean every prototype or spike needs a full specification. Exploration benefits from speed. But once code moves toward production, it deserves the courtesy of documentation written with the same care as the implementation."
+    },
+    {
+      "type": "h3",
+      "text": "The Exception That Proves the Rule"
+    },
+    {
+      "type": "p",
+      "text": "There are times when code speaks for itself, and adding documentation feels like noise. Those moments are rarer than we admit. Most of the time, the person reading your code six months from now is you, and you will have forgotten why you made the decisions you did. Writing documentation first is not bureaucracy. It is empathy for your future self."
+    }
+  ]
+}
