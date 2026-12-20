@@ -1,0 +1,49 @@
+{
+  "id": 68,
+  "title": "Probability Is Not Justice: Building ML for Legal Outcomes Without Fooling Yourself",
+  "excerpt": "Predictive models in legal tech can sound objective, but they often just automate the biases already sitting in historical case data. Here is what I learned building Chanakya, a legal intelligence platform, and why the interface matters as much as the algorithm.",
+  "date": "December 20, 2026",
+  "content": [
+    {
+      "type": "p",
+      "text": "Legal data looks orderly on the surface. Case numbers, judgment dates, statutes, and verdicts fit neatly into rows and columns. It is tempting to treat that structure as truth, to feed it into a regression model, and assume the output is an answer. It is not."
+    },
+    {
+      "type": "h3",
+      "text": "The Trap of Historical Precedent"
+    },
+    {
+      "type": "p",
+      "text": "When I built Chanakya, the goal was to explore whether historical case data could suggest likely outcomes for new legal queries. The stack was deliberately simple: Python and Scikit-learn for the baseline models, FastAPI for the backend, FAISS for semantic search over case text, and Flutter for the frontend. Even with that modest setup, the hardest part was not the code. It was deciding what the model was actually allowed to claim."
+    },
+    {
+      "type": "p",
+      "text": "Linear regression works well when relationships are stable. Legal outcomes are not stable. They shift with judges, jurisdictions, bench strength, and arguments that do not appear in structured fields. A model trained on past judgments is not learning justice; it is learning which patterns happened to win before. That is a useful signal, but it is a dangerous foundation."
+    },
+    {
+      "type": "h3",
+      "text": "False Precision in a Human System"
+    },
+    {
+      "type": "p",
+      "text": "One of the earliest design mistakes I made was showing a raw probability percentage next to a predicted result. It looked scientific. It implied certainty. In practice, users treated an 82 percent prediction as a recommendation rather than a statistical guess based on incomplete history. I had to change the interface to show ranges, confidence qualifiers, and, most importantly, the cases the model considered similar. The Flutter frontend became less about displaying an answer and more about showing the reasoning trail."
+    },
+    {
+      "type": "blockquote",
+      "text": "A model can tell you what happened before. It cannot tell you what should happen next.",
+      "author": "Roshan Lal Yogi"
+    },
+    {
+      "type": "h3",
+      "text": "Building for Humility"
+    },
+    {
+      "type": "p",
+      "text": "The engineering lesson was to build for uncertainty. FAISS helps surface semantically similar precedents, but the backend does not hide that retrieval behind a single score. FastAPI endpoints return both the prediction and the supporting documents so a human can verify, challenge, or ignore the suggestion. The mobile app treats the model as a junior associate: helpful, well-read, and never allowed to sign off on a case alone."
+    },
+    {
+      "type": "p",
+      "text": "If you are building AI features in high-stakes domains, the most important feature is not accuracy. It is the ability to say I am not sure, and to show your work. The code is easy to write. The restraint is harder."
+    }
+  ]
+}
