@@ -1,0 +1,53 @@
+{
+  "id": 69,
+  "title": "The Hidden Architecture of a Screen Time Tracker: Building Accountability Without Draining Battery",
+  "excerpt": "Building a screen time tracker taught me that the hardest part isn't measuring usage—it's measuring it without becoming the distraction you're trying to reduce.",
+  "date": "December 21, 2026",
+  "content": [
+    {
+      "type": "p",
+      "text": "I started building ROT because I was tired of apps that promised digital wellbeing but felt like another source of guilt. A screen time tracker is an interesting product to build because it sits in the background, watches everything you do, and then tells you that you're doing too much of it. The irony is not lost on me."
+    },
+    {
+      "type": "h3",
+      "text": "The Observer Effect in Mobile Apps"
+    },
+    {
+      "type": "p",
+      "text": "In physics, observing a system changes it. In mobile development, the same thing happens when you poll usage statistics every few seconds. If your tracker wakes the CPU constantly to log which app is foregrounded, you're not measuring behavior—you're altering it. Users will uninstall an app that drains their battery while claiming to help them use their phone less."
+    },
+    {
+      "type": "h3",
+      "text": "Why Riverpod Fit the Mental Model"
+    },
+    {
+      "type": "p",
+      "text": "I chose Riverpod for ROT not because it's the trendiest state management solution, but because it separates business logic from the UI tree in a way that feels honest. The screen time data lives in providers that don't know about widgets, and the widgets don't reach into platform channels directly. That boundary made it possible to test the tracking logic without spinning up an emulator, which matters when your core feature is essentially a background daemon."
+    },
+    {
+      "type": "h3",
+      "text": "Background Tasks Are a Contract With the OS"
+    },
+    {
+      "type": "p",
+      "text": "Mobile operating systems are not designed for apps that want to watch other apps. Android's battery optimizations and iOS's background execution limits mean you have to negotiate for every minute of runtime. I learned early that trying to fight these limits with workarounds leads to fragile builds. Instead, ROT asks for permission gracefully, uses platform channels sparingly, and treats background execution as a privilege that can be revoked at any time."
+    },
+    {
+      "type": "blockquote",
+      "text": "Accountability only works if the tool itself is trustworthy.",
+      "author": "Roshan Lal Yogi"
+    },
+    {
+      "type": "h3",
+      "text": "Designing for Honest Data, Not Perfect Data"
+    },
+    {
+      "type": "p",
+      "text": "No screen time tracker captures reality perfectly. There are gaps when the device is offline, when apps are in split-screen, or when the user force-stops the tracker. Rather than pretending the data is precise, I designed ROT to show confidence intervals and gaps honestly. A user should know when their data is incomplete, not feel betrayed when the numbers don't add up."
+    },
+    {
+      "type": "p",
+      "text": "Shipping ROT reminded me that developer tools and wellbeing apps share one requirement: they must get out of the way. If the architecture is loud, the user notices. If it's quiet, it does its job."
+    }
+  ]
+}
