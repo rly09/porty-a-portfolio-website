@@ -1,213 +1,245 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ArrowLeft, Code2, Download } from "lucide-react";
-import Link from "next/link";
+import type { Metadata } from "next";
+import { ArrowUpRight, Download } from "lucide-react";
 import Image from "next/image";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Footer } from "@/components/Footer";
+import { cn, slugify } from "@/lib/utils";
+import { PageHeader } from "@/components/PageHeader";
 
-const projects = [
+const featuredProjects = [
   {
-    id: 1,
     title: "Bolo AI",
-    subtitle: "AI Powered Voice Assistant & Device Automation Platform",
-    description: "Built a cross-platform voice assistant for Android using Flutter and Supabase, automating hands-free device actions (calls, alarms, WhatsApp messaging, media playback).",
-    tags: ["Flutter", "Supabase", "HiveDb", "LLMs", "Gemini API"],
-    year: "2026",
+    subtitle: "Voice assistant for Android",
+    summary: "Speak naturally and Gemini turns it into an action on your phone, from calls and alarms to WhatsApp messages and music.",
+    highlights: [
+      "65% less time on routine phone tasks",
+      "75% more accurate than keyword-based voice triggers",
+      "40% faster from voice to action",
+    ],
+    tags: ["Flutter", "Gemini API", "Supabase", "Riverpod", "Hive"],
     image: "/assets/boloai.png",
-    githubRepo: "https://github.com/rly09/hey_bolo"
+    repo: "https://github.com/rly09/hey_bolo",
   },
   {
-    id: 2,
+    title: "CaseLens",
+    subtitle: "Legal intelligence platform",
+    summary: "Describe a case in plain language and find similar court judgments from 1950 to 2024, with insights on how they were decided.",
+    highlights: [
+      "60% less time on manual legal research",
+      "70% more relevant results than keyword search",
+      "50% faster case assessment",
+    ],
+    tags: ["Flutter", "FastAPI", "NLP", "Vector Search"],
+    image: "/assets/caselens-cover.jpg",
+    repo: "https://github.com/rly09/caselens",
+  },
+  {
     title: "CodeLoom Explorer",
-    subtitle: "Weave your codebase into a living, interactive architecture graph.",
-    description: "A privacy-first VS Code extension that generates interactive 2D knowledge graphs of your codebase locally. It helps developers visualize dependencies, perform impact analysis, and monitor repository health.",
-    tags: ["VS Code Extension", "AST", "React Flow", "React"],
-    year: "2026",
-    image: "/assets/codeloomexplorer.png",
-    githubRepo: "https://github.com/rly09/codeloom",
-    download: "https://marketplace.visualstudio.com/items?itemName=rly09.codeloom-rly09"
+    subtitle: "VS Code extension",
+    summary: "Turns a codebase into an interactive dependency graph, parsed locally so your code never leaves your machine.",
+    highlights: [
+      "Shows every file a change could affect",
+      "Finds circular dependencies and dead code",
+      "Dashboard for repository health",
+    ],
+    tags: ["VS Code API", "Tree-sitter", "React Flow"],
+    image: "/assets/codeloom-cover.jpg",
+    repo: "https://github.com/rly09/codeloom",
+    download: "https://marketplace.visualstudio.com/items?itemName=rly09.codeloom-rly09",
   },
   {
-    id: 3,
-    title: "Chanakya",
-    subtitle: "AI Powered Legal Intelligence Platform",
-    description: "A legal intelligence platform that uses AI to analyze and predict legal outcomes based on historical case data and current statutes.",
-    tags: ["Flutter", "FastAPI", "Linear Regression", "FAISS"],
-    year: "2026",
-    image: "/assets/Chanakya.png",
-    githubRepo: "https://github.com/rly09/chanakya-baburaodevs"
-  },
-  {
-    id: 4,
     title: "SyncMind",
-    description: "Built a Chrome extension that transfers conversations between Claude, ChatGPT, Gemini, and Perplexity with one click, preserving context.",
-    tags: ["Chrome Extension", "React", "Tailwind CSS", "Plasmo Framework"],
-    year: "2026",
+    subtitle: "Chrome extension",
+    summary: "Moves your conversation from one AI assistant to the next, so you never have to explain your project twice.",
+    highlights: [
+      "Works with Claude, ChatGPT, Gemini and Perplexity",
+      "Keeps goals, decisions, code and pending tasks",
+      "Can run without an API key",
+    ],
+    tags: ["Chrome MV3", "Plasmo", "React", "TypeScript"],
     image: "/assets/syncmind.png",
-    githubRepo: "https://github.com/rly09/syncmind"
+    repo: "https://github.com/rly09/syncmind",
   },
-  {
-    id: 5,
-    title: "Career Verse",
-    description: "A full-stack Flutter app that provides personalized career paths by analyzing quiz responses and strengths using AI-powered recommendations.",
-    tags: ["Flutter", "Supabase"],
-    year: "2025",
-    image: "/assets/careerverse.png",
-    githubRepo: "https://github.com/rly09/careerverse"
-  },
-  {
-    id: 6,
-    title: "ROT",
-    description: "ROT tracks your daily screen time and roasts you for it.See where your time went, feel bad about it, and share your shame.",
-    tags: ["Flutter", "sharedpreferences", "Riverpod"],
-    year: "2026",
-    image: "/assets/rot.png",
-    githubRepo: "https://github.com/rly09/phoneshame"
-  },
-  {
-    id: 7,
-    title: "Chennai House Price Prediction",
-    description: "A machine learning model that predicts house prices in Chennai using historical data and real-time market trends.",
-    tags: ["Flutter", "Python", "Scikit-learn", "Linear Regression"],
-    year: "2026",
-    image: "/assets/chennaihouseprice.png",
-    githubRepo: "https://github.com/rly09/Chennai-house-price-prediction"
-  },
-  {
-    id: 8,
-    title: "Car Rental Luxury",
-    description: "A luxury car rental platform that allows users to book and manage their car rentals with ease.",
-    tags: ["Flutter", "Riverpod"],
-    year: "2026",
-    image: "/assets/carrentalluxary.png",
-    githubRepo: "https://github.com/rly09/car-rental-luxury"
-  },
-  {
-    id: 9,
-    title: "Chalchitra",
-    description: "Chalchitra is a Flutter-based movie browsing and discovery app designed for Android, iOS, Web, Windows, macOS, and Linux.",
-    tags: ["Flutter", "Cosine Similarity"],
-    year: "2026",
-    image: "/assets/chalchitra.jpg",
-    githubRepo: "https://github.com/rly09/Chalchitra"
-  },
-  {
-    id: 10,
-    title: "Mil",
-    description: "A modern, minimal, and fully functional social media app built with Flutter, BLoC, and Firebase.It uses Pravatar and Picsum for avatars and post images (to avoid storage costs), Firebase Auth for authentication, Firestore for database, and Lottie animations for smooth loading transitions.",
-    tags: ["Flutter", "BLoC", "Firebase"],
-    year: "2025",
-    image: "/assets/mil.png",
-    githubRepo: "https://github.com/rly09/Mil"
-  }
 ];
+
+const moreProjects = [
+  {
+    title: "Chanakya",
+    description: "Legal intelligence platform that analyzes past cases and statutes to predict outcomes.",
+    tags: ["Flutter", "FastAPI", "FAISS"],
+    image: "/assets/Chanakya.png",
+    repo: "https://github.com/rly09/chanakya-baburaodevs",
+  },
+  {
+    title: "Career Verse",
+    description: "Suggests personalized career paths from quiz answers and strengths.",
+    tags: ["Flutter", "Supabase"],
+    image: "/assets/careerverse.png",
+    repo: "https://github.com/rly09/careerverse",
+  },
+  {
+    title: "ROT",
+    description: "Tracks your daily screen time and roasts you for it.",
+    tags: ["Flutter", "Riverpod"],
+    image: "/assets/rot.png",
+    repo: "https://github.com/rly09/phoneshame",
+  },
+  {
+    title: "Chennai House Prices",
+    description: "Machine learning model that predicts house prices in Chennai.",
+    tags: ["Flutter", "Python", "Scikit-learn"],
+    image: "/assets/chennaihouseprice.png",
+    repo: "https://github.com/rly09/Chennai-house-price-prediction",
+  },
+  {
+    title: "Car Rental Luxury",
+    description: "Book and manage luxury car rentals from one app.",
+    tags: ["Flutter", "Riverpod"],
+    image: "/assets/carrentalluxary.png",
+    repo: "https://github.com/rly09/car-rental-luxury",
+  },
+  {
+    title: "Chalchitra",
+    description: "Movie browsing and discovery app for mobile, web and desktop.",
+    tags: ["Flutter", "Cosine Similarity"],
+    image: "/assets/chalchitra.jpg",
+    repo: "https://github.com/rly09/Chalchitra",
+  },
+  {
+    title: "Mil",
+    description: "Minimal social media app with sign-in, posts and a live database.",
+    tags: ["Flutter", "BLoC", "Firebase"],
+    image: "/assets/mil.png",
+    repo: "https://github.com/rly09/Mil",
+  },
+];
+
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-amber";
+// Makes the whole card clickable while keeping a single link for screen readers.
+const stretchedLink = "after:absolute after:inset-0 focus-visible:outline-none";
+const cardFocus =
+  "has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-4 has-[h3_a:focus-visible]:outline-accent-amber";
+
+const arrowStyle =
+  "h-5 w-5 shrink-0 text-mono-500 transition duration-300 ease-settle group-hover:text-accent-amber motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5";
+
+/** Brings out the figure a highlight opens with, such as "65%". */
+function Highlight({ text }: { text: string }) {
+  const figure = text.match(/^\d+%/)?.[0];
+  if (!figure) return text;
+  return (
+    <>
+      <strong className="font-semibold tabular-nums text-amber-700 dark:text-accent-amber">{figure}</strong>
+      {text.slice(figure.length)}
+    </>
+  );
+}
+
+function FeaturedProject({ project, priority }: { project: (typeof featuredProjects)[number]; priority: boolean }) {
+  return (
+    <article
+      id={slugify(project.title)}
+      className={`group target-flash relative flex scroll-mt-6 flex-col rounded-3xl [--flash-color:var(--accent-amber)] md:scroll-mt-24 ${cardFocus}`}
+    >
+      <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-mono-100 ring-1 ring-mono-200 transition duration-500 ease-settle group-hover:ring-accent-amber/50 dark:bg-mono-900 dark:ring-mono-800 dark:group-hover:ring-accent-amber/40">
+        <Image
+          src={project.image}
+          alt={`${project.title} preview`}
+          fill
+          preload={priority}
+          sizes="(min-width: 1152px) 520px, (min-width: 768px) 50vw, 100vw"
+          className={cn("object-cover transition-transform duration-700 ease-settle motion-safe:group-hover:scale-[1.03]")}
+        />
+      </div>
+
+      <div className="mt-5 flex items-baseline justify-between gap-4">
+        <h3 className="font-display text-2xl text-mono-950 dark:text-mono-50">
+          <a href={project.repo} target="_blank" rel="noopener noreferrer" className={stretchedLink}>
+            {project.title}
+          </a>
+        </h3>
+        <span className="shrink-0 text-sm text-mono-500">{project.subtitle}</span>
+      </div>
+      <p className="mt-2 leading-relaxed text-mono-600 dark:text-mono-400">{project.summary}</p>
+      <p className="mt-3 text-sm text-mono-700 dark:text-mono-300">
+        <Highlight text={project.highlights[0]} />
+      </p>
+      {project.download && (
+        <a
+          href={project.download}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`relative z-10 mt-2 inline-flex h-11 w-fit items-center gap-2 text-sm font-medium text-mono-950 underline decoration-mono-400 underline-offset-4 transition-colors hover:decoration-accent-amber dark:text-mono-50 dark:decoration-mono-600 dark:hover:decoration-accent-amber ${focusRing}`}
+        >
+          <Download className="h-4 w-4" aria-hidden />
+          Get the extension
+        </a>
+      )}
+    </article>
+  );
+}
+
+function ProjectRow({ project }: { project: (typeof moreProjects)[number] }) {
+  return (
+    <li
+      id={slugify(project.title)}
+      className={`group target-flash relative flex scroll-mt-6 items-baseline gap-4 border-t border-mono-200 py-5 [--flash-color:var(--accent-amber)] md:scroll-mt-24 dark:border-mono-800 ${cardFocus}`}
+    >
+      <div className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-6">
+        <h3 className="shrink-0 font-display text-lg text-mono-950 transition-colors group-hover:text-amber-700 sm:w-48 dark:text-mono-50 dark:group-hover:text-accent-amber">
+          <a href={project.repo} target="_blank" rel="noopener noreferrer" className={stretchedLink}>
+            {project.title}
+          </a>
+        </h3>
+        <p className="mt-1 text-sm leading-relaxed text-mono-600 sm:mt-0 sm:text-base dark:text-mono-400">
+          {project.description}
+        </p>
+      </div>
+      <ArrowUpRight className={cn(arrowStyle, "self-center")} aria-hidden />
+    </li>
+  );
+}
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description: "Bolo AI, CaseLens, CodeLoom Explorer, SyncMind and more apps and extensions by Roshan Lal Yogi.",
+};
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen p-6 md:p-12 lg:p-24 max-w-6xl mx-auto">
-      <nav className="flex items-center justify-between mb-16">
-        <Link 
-          href="/"
-          className="flex items-center gap-2 text-mono-600 dark:text-mono-400 hover:text-mono-950 dark:hover:text-mono-50 transition-colors font-mono text-sm tracking-tight"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>BACK TO HOME</span>
-        </Link>
-        <ThemeToggle />
-      </nav>
+    <div className="mx-auto max-w-6xl px-6 py-10 md:px-12 md:py-16">
+      <main>
+        <PageHeader title="Projects" accent="amber">
+          Four projects I&apos;d show you first, then everything else.
+        </PageHeader>
 
-      <header className="mb-16">
-        <h1 className="text-5xl md:text-7xl font-display tracking-tight text-mono-950 dark:text-mono-50 mb-4">
-          Projects
-        </h1>
-        <p className="text-lg md:text-xl font-mono text-mono-600 dark:text-mono-400 max-w-2xl leading-relaxed">
-          A selection of case studies, open-source work, and experimental digital products.
-        </p>
-      </header>
+        <section aria-labelledby="featured-heading">
+          <h2 id="featured-heading" className="sr-only">Featured projects</h2>
+          <div className="grid gap-x-10 gap-y-16 md:grid-cols-2">
+            {featuredProjects.map((project, index) => (
+              <FeaturedProject key={project.title} project={project} priority={index < 2} />
+            ))}
+          </div>
+        </section>
 
-      <div className="grid gap-12">
-        {projects.map((project, index) => (
-          <motion.div
-            key={project.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
-            className="group relative flex flex-col md:flex-row gap-8 p-6 md:p-8 rounded-[2rem] bg-white/5 dark:bg-black/5 border border-black/5 dark:border-white/5 hover:bg-white/10 dark:hover:bg-black/10 transition-all duration-500"
+        <section className="mt-24 md:mt-32">
+          <h2 className="mb-4 font-display text-2xl text-mono-950 dark:text-mono-50">More projects</h2>
+          <ul className="border-b border-mono-200 dark:border-mono-800">
+            {moreProjects.map((project) => (
+              <ProjectRow key={project.title} project={project} />
+            ))}
+          </ul>
+          <a
+            href="https://github.com/rly09"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`mt-8 inline-flex h-11 items-center gap-2 rounded-full border border-mono-300 px-5 text-sm font-medium text-mono-950 transition-colors hover:bg-mono-100 dark:border-mono-700 dark:text-mono-50 dark:hover:bg-mono-800 ${focusRing}`}
           >
-            {/* Project Image Container */}
-            <div className="w-full md:w-72 lg:w-96 rounded-2xl overflow-hidden bg-mono-200/50 dark:bg-mono-800/50 shrink-0 relative flex items-center justify-center">
-              <Image 
-                src={project.image} 
-                alt={project.title}
-                width={800}
-                height={800}
-                className="w-full h-auto transition-all duration-700"
-                style={{ willChange: "transform, filter" }}
-              />
-            </div>
-
-            <div className="flex-1 flex flex-col">
-              <div className="flex flex-wrap items-center gap-4 mb-4">
-                <span className="text-xs font-mono font-bold text-accent-amber/80 uppercase tracking-widest px-3 py-1 rounded-full bg-accent-amber/10 border border-accent-amber/20">
-                  {project.year}
-                </span>
-                <div className="flex flex-col">
-                  <h2 className="text-2xl md:text-3xl font-display text-mono-950 dark:text-mono-50 group-hover:text-accent-amber transition-colors">
-                    {project.title}
-                  </h2>
-                  {"subtitle" in project && (
-                    <span className="text-xs font-mono text-mono-400 uppercase tracking-tighter mt-1">{project.subtitle}</span>
-                  )}
-                </div>
-              </div>
-              
-              <p className="text-mono-600 dark:text-mono-400 mb-8 max-w-2xl text-base md:text-lg leading-relaxed">
-                {project.description}
-              </p>
-
-              <div className="mt-auto flex flex-col gap-6">
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[9px] md:text-[10px] font-mono font-bold px-3 py-1 rounded-md bg-black/5 dark:bg-white/5 text-mono-500 dark:text-mono-400 uppercase tracking-tighter"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-4">
-                  {"githubRepo" in project && (
-                    <a 
-                      href={project.githubRepo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 px-6 py-3 rounded-full bg-mono-950 dark:bg-mono-50 text-mono-50 dark:text-mono-950 font-mono text-xs font-bold uppercase tracking-widest hover:bg-accent-amber dark:hover:bg-accent-amber hover:text-mono-950 transition-all active:scale-95"
-                    >
-                      <Code2 className="w-4 h-4" />
-                      <span>View Repository</span>
-                    </a>
-                  )}
-                  {"download" in project && (
-                    <a 
-                      href={project.download}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 px-6 py-3 rounded-full bg-accent-amber text-mono-950 font-mono text-xs font-bold uppercase tracking-widest hover:bg-mono-950 dark:hover:bg-mono-50 hover:text-mono-50 dark:hover:text-mono-950 transition-all active:scale-95 border-2 border-accent-amber"
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>Download Extension</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+            See all my code on GitHub
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </a>
+        </section>
+      </main>
       <Footer />
     </div>
   );

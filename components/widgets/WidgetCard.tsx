@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useAppLauncher } from "@/components/AppLauncher";
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -9,29 +9,31 @@ interface WidgetCardProps {
   href: string;
   children: ReactNode;
   className?: string;
+  /** Position in the staggered entrance. */
+  order?: number;
 }
 
-export function WidgetCard({ href, children, className }: WidgetCardProps) {
-  const router = useRouter();
-
+export function WidgetCard({ href, children, className, order = 0 }: WidgetCardProps) {
+  const launch = useAppLauncher();
   return (
-    <motion.button
-      whileHover={{ scale: 0.98 }}
-      whileTap={{ scale: 0.95 }}
-      style={{ willChange: "transform" }}
-      onClick={() => router.push(href)}
+    <Link
+      href={href}
+      onClick={(event) => {
+        // Opens the section inside the device frame; modified clicks still open a real tab.
+        if (!launch || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        launch(href);
+      }}
+      style={{ animationDelay: `${80 + order * 50}ms` }}
       className={cn(
-        "relative w-full h-full text-left overflow-hidden rounded-lg md:rounded-xl",
-        "bg-white/40 dark:bg-black/40 backdrop-blur-md",
-        "border border-black/5 dark:border-white/10",
-        "shadow-sm transition-colors hover:bg-white/60 dark:hover:bg-white/5",
-        "group",
+        "group relative block animate-widget-enter overflow-hidden rounded-2xl",
+        "border border-mono-200 bg-white dark:border-mono-800 dark:bg-mono-900",
+        "transition duration-300 ease-settle hover:border-mono-400 active:scale-[0.97] dark:hover:border-mono-600",
+        "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-blue",
         className
       )}
     >
-      {/* Subtle hover gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-black/5 to-transparent dark:from-white/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
       {children}
-    </motion.button>
+    </Link>
   );
 }

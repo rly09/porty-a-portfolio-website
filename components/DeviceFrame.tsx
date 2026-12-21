@@ -1,69 +1,67 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { useDevice } from "./DeviceContext";
 import { cn } from "@/lib/utils";
 
 const deviceStyles = {
-  mobile: {
-    width: 280,
-    height: 520,
-    borderRadius: 36,
-    innerBorderRadius: 28,
-    padding: 10,
-  },
-  tablet: {
-    width: 440,
-    height: 520,
-    borderRadius: 24,
-    innerBorderRadius: 16,
-    padding: 14,
-  },
-  desktop: {
-    width: 800,
-    height: 480,
-    borderRadius: 16,
-    innerBorderRadius: 8,
-    padding: 24,
-  },
+  mobile: { width: 320, height: 640, borderRadius: 44, innerBorderRadius: 34, padding: 12 },
+  tablet: { width: 480, height: 640, borderRadius: 28, innerBorderRadius: 18, padding: 16 },
+  desktop: { width: 760, height: 480, borderRadius: 16, innerBorderRadius: 8, padding: 16 },
 };
 
-export function DeviceFrame({ children }: { children: ReactNode }) {
+// Height of the monitor stand drawn below the desktop frame.
+const STAND_HEIGHT = 76;
+// Site header (with the headline), device switcher and spacing that share the viewport with the frame.
+const RESERVED_HEIGHT = 190;
+// On short screens the page scrolls rather than shrinking the text any further.
+const MIN_FIT_SCALE = 0.85;
+const MAX_SCALE = 1.25;
+
+export function DeviceFrame({ children, overlay }: { children: ReactNode; overlay?: ReactNode }) {
   const { device } = useDevice();
   const currentStyle = deviceStyles[device];
+  const totalHeight = currentStyle.height + (device === "desktop" ? STAND_HEIGHT : 0);
+  const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
 
   useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
     const updateScale = () => {
-      if (typeof window === "undefined") return;
-      const maxWidth = window.innerWidth - 32;
-      const maxHeight = window.innerHeight - 220;
-      
-      // Account for the stand height in desktop mode (approx 80px)
-      const effectiveHeight = device === "desktop" ? currentStyle.height + 80 : currentStyle.height;
-      
-      const scaleX = maxWidth / currentStyle.width;
-      const scaleY = maxHeight / effectiveHeight;
-      setScale(Math.min(1, scaleX, scaleY));
+      const fitWidth = container.clientWidth / (currentStyle.width + 12);
+      const fitHeight = (window.innerHeight - RESERVED_HEIGHT) / totalHeight;
+      setScale(Math.min(MAX_SCALE, fitWidth, Math.max(MIN_FIT_SCALE, fitHeight)));
     };
 
-    updateScale();
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(container);
     window.addEventListener("resize", updateScale);
-    return () => window.removeEventListener("resize", updateScale);
-  }, [device]); // Use only device as dependency to keep array size stable
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateScale);
+    };
+  }, [currentStyle.width, totalHeight]);
 
   return (
-    <div className="flex flex-col items-center justify-center w-full max-w-full relative py-8">
-      {/* Container that allows hardware buttons to overflow without being clipped by the corner-fix */}
+    // Reserves the scaled size, since transforms don't affect layout.
+    <div
+      ref={containerRef}
+      className="flex w-full justify-center"
+      style={{ height: totalHeight * scale }}
+    >
       <motion.div
+        initial={false}
         animate={{
           width: currentStyle.width,
           height: currentStyle.height,
-          scale: scale,
+          scale,
         }}
         transition={{ type: "spring", stiffness: 200, damping: 25, mass: 1 }}
-        className="relative flex items-center justify-center"
+        style={{ transformOrigin: "top center" }}
+        className="relative flex shrink-0 items-center justify-center"
       >
         {/* Hardware Buttons - OUTSIDE the clipped area */}
         <AnimatePresence>
@@ -83,6 +81,7 @@ export function DeviceFrame({ children }: { children: ReactNode }) {
 
         {/* Main Frame with Clean Rounded Corners */}
         <motion.div
+          initial={false}
           animate={{
             borderRadius: currentStyle.borderRadius,
           }}
@@ -96,11 +95,12 @@ export function DeviceFrame({ children }: { children: ReactNode }) {
         >
           {/* Camera Dot */}
           {device !== "mobile" && (
-            <div className="absolute top-1.5 md:top-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#0a0a0a] ring-1 ring-white/10 z-50" />
+            <div className="absolute top-[2px] md:top-[3px] left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#0a0a0a] ring-1 ring-white/10 z-50" />
           )}
 
           {/* Actual Screen Viewport */}
           <motion.div 
+            initial={false}
             animate={{
               borderRadius: currentStyle.innerBorderRadius,
             }}
@@ -133,7 +133,7 @@ export function DeviceFrame({ children }: { children: ReactNode }) {
             <div 
               className={cn(
                 "relative z-10 w-full h-full flex flex-col",
-                device === "desktop" ? "pt-10" : device === "mobile" ? "pt-10" : "pt-4"
+                device === "tablet" ? "pt-4" : device === "desktop" ? "pt-12" : "pt-11"
               )}
               style={{ 
                 paddingLeft: currentStyle.padding, 
@@ -143,6 +143,9 @@ export function DeviceFrame({ children }: { children: ReactNode }) {
             >
               {children}
             </div>
+
+            {/* An open section, drawn over the home screen. */}
+            {overlay}
           </motion.div>
         </motion.div>
 

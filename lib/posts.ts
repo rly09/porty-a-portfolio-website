@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { slugify } from "./utils";
 
 export type ContentBlock =
   | { type: "p"; text: string }
@@ -8,6 +9,8 @@ export type ContentBlock =
 
 export interface Post {
   id: number;
+  /** URL segment under /blog, derived from the title. */
+  slug: string;
   title: string;
   excerpt: string;
   date: string;
@@ -15,6 +18,15 @@ export interface Post {
 }
 
 const postsDirectory = path.join(process.cwd(), "data", "posts");
+
+export function getReadTime(content: ContentBlock[]): string {
+  const words = content.reduce((total, block) => total + block.text.split(/\s+/).length, 0);
+  return `${Math.ceil(words / 200)} min read`;
+}
+
+export function getPostBySlug(slug: string): Post | undefined {
+  return getAllPosts().find((post) => post.slug === slug);
+}
 
 export function getAllPosts(): Post[] {
   if (!fs.existsSync(postsDirectory)) {
@@ -27,7 +39,8 @@ export function getAllPosts(): Post[] {
     .map((fileName) => {
       const filePath = path.join(postsDirectory, fileName);
       const fileContents = fs.readFileSync(filePath, "utf8");
-      return JSON.parse(fileContents) as Post;
+      const post = JSON.parse(fileContents) as Omit<Post, "slug">;
+      return { ...post, slug: slugify(post.title) };
     });
 
   return posts.sort((a, b) => {

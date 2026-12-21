@@ -1,12 +1,13 @@
 "use client";
 
 import * as React from "react";
+import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
 export function ThemeToggle({ className }: { className?: string }) {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -18,15 +19,28 @@ export function ThemeToggle({ className }: { className?: string }) {
     return <div className={cn("w-10 h-10 rounded-full", className)} />;
   }
 
+  const toggleTheme = () => {
+    const update = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Crossfades the whole page, so every surface changes together.
+    if (!document.startViewTransition || reduceMotion) {
+      update();
+    } else {
+      document.startViewTransition(() => flushSync(update));
+    }
+  };
+
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      onClick={toggleTheme}
       className={cn(
         "relative flex items-center justify-center w-10 h-10 rounded-full",
         "bg-white/10 dark:bg-black/10 backdrop-blur-md",
         "border border-black/10 dark:border-white/10",
         "transition-transform hover:scale-110 active:scale-95",
         "shadow-sm",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue",
         className
       )}
       aria-label="Toggle theme"

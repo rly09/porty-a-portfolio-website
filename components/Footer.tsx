@@ -1,10 +1,8 @@
-"use client";
-
 export function Footer() {
   return (
-    <footer className="w-full py-12 flex justify-center mt-auto">
-      <p className="text-[10px] md:text-xs font-mono font-medium text-mono-400 dark:text-mono-500 tracking-widest uppercase">
-        Created with <span className="text-accent-rose animate-pulse">♥</span> by Roshan Lal Yogi
+    <footer data-site-chrome className="mt-auto flex in-data-embed:hidden w-full justify-center pt-20 pb-10">
+      <p className="text-center font-mono text-[10px] font-medium uppercase tracking-widest text-mono-500 md:text-xs dark:text-mono-500">
+        Created with <span className="text-accent-rose motion-safe:animate-pulse">♥</span> by Roshan Lal Yogi
       </p>
     </footer>
   );

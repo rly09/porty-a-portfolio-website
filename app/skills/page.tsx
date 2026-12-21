@@ -1,125 +1,142 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { 
-  ArrowLeft, 
-  Smartphone, 
-  Code2, 
-  Globe, 
-  Layers, 
-  Zap, 
-  Flame, 
-  Database, 
-  Bot, 
-  Network, 
-  Terminal, 
-  Binary, 
-  Layout,
-  Brain,
-  Settings
-} from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Footer } from "@/components/Footer";
+import { Briefcase } from "lucide-react";
+import { cn, slugify } from "@/lib/utils";
+import { PageHeader } from "@/components/PageHeader";
 
-const skillCategories = [
+interface Skill {
+  name: string;
+  /** Project titles, matching the headings on the Projects page. */
+  projects?: string[];
+  /** Projects beyond the ones listed. */
+  moreProjects?: number;
+  /** Companies on the Journey page. */
+  internships?: string[];
+}
+
+const skillGroups: { title: string; skills: Skill[] }[] = [
   {
-    title: "Mobile & Extensions",
+    title: "Mobile apps",
     skills: [
-      { name: "Flutter", level: 94, icon: Smartphone },
-      { name: "Kotlin", level: 78, icon: Code2 },
-      { name: "Chrome Extensions", level: 91, icon: Globe },
-      { name: "Cross-Platform Apps", level: 84, icon: Layers },
-    ]
+      { name: "Flutter", projects: ["Bolo AI", "CaseLens", "Career Verse"], moreProjects: 6, internships: ["Trucxo", "Spazorlabs"] },
+      { name: "Kotlin and Jetpack Compose", internships: ["Samsung R&D"] },
+      { name: "Riverpod", projects: ["Bolo AI", "ROT", "Car Rental Luxury"] },
+      { name: "BLoC", projects: ["Mil"] },
+    ],
   },
   {
-    title: "Backend Development",
+    title: "AI and machine learning",
     skills: [
-      { name: "Flask", level: 82, icon: Database },
-      { name: "FastAPI", level: 80, icon: Zap },
-      { name: "Firebase", level: 84, icon: Flame },
-      { name: "Supabase", level: 86, icon: Database },
-    ]
+      { name: "Gemini API", projects: ["Bolo AI"] },
+      { name: "LLM integration", projects: ["Bolo AI", "SyncMind"] },
+      { name: "Prompt engineering", projects: ["Bolo AI", "SyncMind"] },
+      { name: "NLP and semantic search", projects: ["CaseLens"] },
+      { name: "Vector search", projects: ["CaseLens", "Chanakya"] },
+      { name: "Computer vision", internships: ["Samsung R&D"] },
+      { name: "Python and scikit-learn", projects: ["Chennai House Prices"] },
+    ],
   },
   {
-    title: "AI & Automation",
+    title: "Extensions and web",
     skills: [
-      { name: "Prompt Engineering", level: 92, icon: Brain },
-      { name: "LLM Integration", level: 86, icon: Bot },
-      { name: "AI Workflow Design", level: 85, icon: Network },
-      { name: "Automation Systems", level: 82, icon: Settings },
-    ]
+      { name: "Chrome extensions", projects: ["SyncMind"] },
+      { name: "VS Code extensions", projects: ["CodeLoom Explorer"] },
+      { name: "React", projects: ["CodeLoom Explorer", "SyncMind"] },
+      { name: "TypeScript", projects: ["SyncMind"] },
+    ],
   },
   {
-    title: "Programming & Problem Solving",
+    title: "Backend and data",
     skills: [
-      { name: "C++", level: 84, icon: Terminal },
-      { name: "DSA", level: 80, icon: Binary },
-      { name: "System Design Thinking", level: 78, icon: Layout },
-    ]
-  }
+      { name: "Supabase", projects: ["Bolo AI", "Career Verse"], internships: ["Spazorlabs"] },
+      { name: "Firebase", projects: ["Mil"], internships: ["Trucxo"] },
+      { name: "FastAPI", projects: ["CaseLens", "Chanakya"] },
+      { name: "REST APIs, BLE and IoT", internships: ["Samsung R&D"] },
+    ],
+  },
 ];
+
+const otherSkills = [
+  "C++", "Dart", "JavaScript", "HTML", "CSS", "Next.js", "Node.js", "Flask", "MySQL", "MongoDB",
+  "Git and GitHub", "Android Studio", "VS Code", "Data structures and algorithms", "System design",
+];
+
+const linkStyle =
+  "inline-flex h-8 items-center rounded-full border border-mono-200 px-3 text-sm text-mono-700 transition-colors hover:border-accent-blue/60 hover:text-mono-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue dark:border-mono-800 dark:text-mono-300 dark:hover:border-accent-blue/60 dark:hover:text-mono-50";
+
+function SkillRow({ skill }: { skill: Skill }) {
+  return (
+    <div className="grid gap-x-8 gap-y-3 border-t border-mono-200 py-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-center dark:border-mono-800">
+      <dt className="text-lg font-medium text-mono-950 dark:text-mono-50">{skill.name}</dt>
+      <dd>
+        <ul className="flex flex-wrap gap-2">
+          {skill.projects?.map((title) => (
+            <li key={title}>
+              <Link href={`/projects#${slugify(title)}`} className={linkStyle}>
+                {title}
+              </Link>
+            </li>
+          ))}
+          {skill.moreProjects && (
+            <li>
+              <Link href="/projects" className={linkStyle}>
+                {skill.moreProjects} more projects
+              </Link>
+            </li>
+          )}
+          {skill.internships?.map((company) => (
+            <li key={company}>
+              <Link href={`/journey#${slugify(company)}`} className={cn(linkStyle, "gap-1.5")}>
+                <Briefcase className="h-3.5 w-3.5 text-accent-blue" aria-hidden />
+                {company}
+                <span className="sr-only"> internship</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+  );
+}
+
+export const metadata: Metadata = {
+  title: "Skills",
+  description: "The tools Roshan Lal Yogi works with, and the projects that use them.",
+};
 
 export default function SkillsPage() {
   return (
-    <div className="min-h-screen p-6 md:p-12 lg:p-24 max-w-4xl mx-auto">
-      <nav className="flex items-center justify-between mb-16">
-        <Link 
-          href="/"
-          className="flex items-center gap-2 text-mono-600 dark:text-mono-400 hover:text-mono-950 dark:hover:text-mono-50 transition-colors font-mono text-sm tracking-tight"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>BACK TO HOME</span>
-        </Link>
-        <ThemeToggle />
-      </nav>
+    <div className="px-6 py-10 md:px-12 md:py-16 max-w-4xl mx-auto">
+      <main>
+        <PageHeader title="Skills" accent="blue">
+          What I work with, and where I&apos;ve used it.
+        </PageHeader>
 
-      <header className="mb-16">
-        <h1 className="text-5xl md:text-7xl font-display tracking-tight text-mono-950 dark:text-mono-50 mb-4">
-          Skills
-        </h1>
-        <p className="text-lg md:text-xl font-mono text-mono-600 dark:text-mono-400 max-w-2xl leading-relaxed">
-          The technical foundation I use to build robust, intelligent digital products.
-        </p>
-      </header>
+        <div className="grid gap-14">
+          {skillGroups.map((group) => (
+            <section key={group.title}>
+              <h2 className="mb-4 font-display text-2xl text-blue-700 dark:text-accent-blue">
+                {group.title}
+              </h2>
+              <dl>
+                {group.skills.map((skill) => (
+                  <SkillRow key={skill.name} skill={skill} />
+                ))}
+              </dl>
+            </section>
+          ))}
 
-      <div className="grid gap-16">
-        {skillCategories.map((category, idx) => (
-          <motion.div 
-            key={category.title}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1 }}
-          >
-            <h2 className="text-xl md:text-2xl font-display text-mono-950 dark:text-mono-50 mb-8 flex items-center gap-4">
-              <span className="w-8 h-[1px] bg-accent-blue/30" />
-              {category.title}
+          <section>
+            <h2 className="mb-4 font-display text-2xl text-blue-700 dark:text-accent-blue">
+              Also familiar with
             </h2>
-            <div className="grid gap-6 md:grid-cols-2">
-              {category.skills.map((skill) => (
-                <div key={skill.name} className="flex flex-col gap-3">
-                  <div className="flex justify-between items-end">
-                    <div className="flex items-center gap-2">
-                      <skill.icon className="w-4 h-4 text-accent-blue/80 dark:text-accent-blue/60" />
-                      <span className="text-sm font-mono font-medium text-mono-800 dark:text-mono-200 uppercase tracking-widest">{skill.name}</span>
-                    </div>
-                    <span className="text-[10px] font-mono text-mono-400">{skill.level}%</span>
-                  </div>
-                  <div className="h-1 w-full bg-black/5 dark:bg-white/5 rounded-full overflow-hidden">
-                    <motion.div 
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1, type: "spring", bounce: 0 }}
-                      className="h-full bg-accent-blue/80 dark:bg-accent-blue/60 rounded-full"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        ))}
-      </div>
+            <p className="border-t border-mono-200 pt-4 text-lg leading-relaxed text-mono-600 dark:border-mono-800 dark:text-mono-400">
+              {otherSkills.join(", ")}
+            </p>
+          </section>
+        </div>
+      </main>
       <Footer />
     </div>
   );

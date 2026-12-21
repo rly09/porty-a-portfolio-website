@@ -32,10 +32,12 @@ FREE_MODEL_FALLBACKS = [
 PROJECT_CONTEXT = """
 Portfolio Owner: Roshan Lal Yogi (rly09)
 Role: Software Engineer, Mobile & Web Developer, AI Practitioner
-Core Technologies: Flutter, Next.js, React, Supabase, Python, FastAPI, TypeScript, LLMs, VS Code Extensions, Scikit-learn.
+Experience: Research Intern at Samsung R&D Institute India (current); previously Project Intern at Trucxo Logistics and Flutter Developer Intern at Spazorlabs.
+Core Technologies: Flutter, Kotlin, Jetpack Compose, Next.js, React, Supabase, Python, FastAPI, TypeScript, LLMs, VS Code Extensions, Scikit-learn.
 
 Projects in Portfolio:
 - Bolo AI: Voice assistant and device automation platform built with Flutter, Supabase, HiveDb, and Gemini API.
+- CaseLens: Legal intelligence platform with semantic search over court judgments from 1950 to 2024 (Flutter, FastAPI, NLP, vector search).
 - CodeLoom Explorer: Privacy-first VS Code extension generating interactive 2D knowledge graphs of codebase dependencies (AST, React Flow).
 - Chanakya: Legal intelligence platform predicting legal outcomes using historical case data (Flutter, FastAPI, FAISS, Linear Regression).
 - SyncMind: Chrome extension transferring conversation context between Claude, ChatGPT, Gemini, and Perplexity (Plasmo Framework, React, Tailwind CSS).
@@ -100,6 +102,11 @@ def extract_json_object(raw_content):
     return cleaned.strip()
 
 
+def has_real_text(value):
+    """False for blank strings and punctuation-only placeholders such as "..."."""
+    return isinstance(value, str) and any(char.isalnum() for char in value)
+
+
 def parse_and_validate_post(raw_content, existing_titles, next_id, today_formatted):
     """Parses raw model output and validates it against the portfolio Post schema."""
     if not raw_content or not raw_content.strip():
@@ -116,8 +123,8 @@ def parse_and_validate_post(raw_content, existing_titles, next_id, today_formatt
 
     for field in ("title", "excerpt"):
         value = post_data.get(field)
-        if not isinstance(value, str) or not value.strip():
-            raise ValueError(f"Generated post '{field}' must be a non-empty string.")
+        if not has_real_text(value):
+            raise ValueError(f"Generated post '{field}' must contain real text.")
         post_data[field] = value.strip()
 
     content = post_data.get("content")
@@ -134,8 +141,8 @@ def parse_and_validate_post(raw_content, existing_titles, next_id, today_formatt
         if block_type not in ("p", "h3", "blockquote"):
             raise ValueError(f"Invalid block type '{block['type']}' at index {idx}.")
         text = block["text"]
-        if not isinstance(text, str) or not text.strip():
-            raise ValueError(f"Content block at index {idx} has empty text.")
+        if not has_real_text(text):
+            raise ValueError(f"Content block at index {idx} has no real text.")
         cleaned_block = {"type": block_type, "text": text.strip()}
         if block_type == "blockquote" and isinstance(block.get("author"), str) and block["author"].strip():
             cleaned_block["author"] = block["author"].strip()

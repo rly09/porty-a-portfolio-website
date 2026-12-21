@@ -42,12 +42,14 @@ export function DeviceSwitcher({
             onClick={() => onChange(device.id)}
             className={cn(
               "relative flex items-center justify-center w-10 h-10 rounded-full",
-              "text-sm font-medium transition-colors",
+              "text-sm font-medium transition duration-200 active:scale-90",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue",
               isActive
                 ? "text-mono-950 dark:text-mono-50"
                 : "text-mono-500 hover:text-mono-900 dark:hover:text-mono-100"
             )}
             aria-label={`Switch to ${device.label} view`}
+            aria-pressed={isActive}
           >
             {isActive && (
               <motion.div
