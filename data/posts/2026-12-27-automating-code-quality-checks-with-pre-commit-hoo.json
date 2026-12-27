@@ -1,0 +1,65 @@
+{
+  "id": 70,
+  "title": "Automating Code Quality Checks with Pre-Commit Hooks for Multi-Language Projects",
+  "excerpt": "A simple pre-commit hook can enforce consistency across Flutter, Kotlin, and Python, turning linting into a safety net rather than an afterthought.",
+  "date": "December 27, 2026",
+  "content": [
+    {
+      "type": "p",
+      "text": "When I started juggling Flutter UI code, Kotlin business logic, and Python ML scripts for projects like Bolo AI and CaseLens, I quickly realized that manual linting was a bottleneck."
+    },
+    {
+      "type": "p",
+      "text": "A pre-commit hook lets the same quality gates run automatically before every commit, catching style issues, dead code, and even simple bugs before they land in the repo."
+    },
+    {
+      "type": "h3",
+      "text": "Defining the Hook"
+    },
+    {
+      "type": "p",
+      "text": "I added a .pre-commit-config.yaml at the root of the monorepo, then listed language-specific hooks:"
+    },
+    {
+      "type": "p",
+      "text": "For Flutter/Dart, I use the 'flutter_format' and 'dart analyze' hooks, which run 'flutter format --set-exit-code=changed' and 'dart analyze --output=none' to enforce formatting and static analysis."
+    },
+    {
+      "type": "p",
+      "text": "For Kotlin, the hook runs 'detekt' for code quality checks and 'ktlint' for style enforcement, mirroring the rigor applied to Dart."
+    },
+    {
+      "type": "p",
+      "text": "For Python, I rely on 'ruff' for fast linting and 'black' for formatting, with the '--check' flag to fail on style violations."
+    },
+    {
+      "type": "p",
+      "text": "All hooks are cached by pre-commit, so subsequent runs are near‑instant, even in a large repo that includes both mobile and backend code."
+    },
+    {
+      "type": "h3",
+      "text": "Why It Matters"
+    },
+    {
+      "type": "p",
+      "text": "In the SyncMind Chrome extension, a stray Dart import caused a compilation error that held up a release; the hook caught it immediately."
+    },
+    {
+      "type": "p",
+      "text": "When building the new ROT screen‑time tracker, the Python data‑processing script would silently produce NaN values; ruff's strict mode flagged the missing type hint before the bug propagated."
+    },
+    {
+      "type": "blockquote",
+      "text": "A pre‑commit hook is the cheapest insurance policy a developer can buy for a multi‑language codebase.",
+      "author": "Roshan Lal Yogi"
+    },
+    {
+      "type": "p",
+      "text": "Beyond style, these hooks surface security‑relevant patterns — like hard‑coded API keys in Kotlin manifests — so I can fix them early rather than patch later."
+    },
+    {
+      "type": "p",
+      "text": "The result is a smoother CI pipeline, fewer failed builds, and a codebase where every language follows the same disciplined standards, making reviews faster and more confident."
+    }
+  ]
+}
