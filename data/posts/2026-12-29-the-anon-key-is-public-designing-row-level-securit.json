@@ -1,0 +1,77 @@
+{
+  "id": 71,
+  "title": "The Anon Key Is Public: Designing Row Level Security You Can Actually Trust",
+  "excerpt": "Your Supabase anon key ships inside every app bundle. Here is how to make row level security the boundary that holds when your client is compromised.",
+  "date": "December 29, 2026",
+  "content": [
+    {
+      "type": "p",
+      "text": "The first time you connect a Flutter app to Supabase, you paste two values into your config: a URL and an anon key. The app works, the data flows, and it is easy to forget that the anon key is now sitting inside a binary that anyone can download, decompile, and read. That is not a flaw. It is the design. The key is an identifier, not a secret. What actually protects your rows is row level security, and if you treat it as an afterthought, your database is effectively public."
+    },
+    {
+      "type": "h3",
+      "text": "The Key Is Not the Lock"
+    },
+    {
+      "type": "p",
+      "text": "There are two keys in a Supabase project and only one of them is dangerous. The anon key is meant to be public. It tells PostgREST who is calling and hands the request to the database, where policies decide what happens next. The service role key bypasses those policies entirely, which is why it should never appear in a mobile app, a web bundle, or a client-side environment variable. If the service role key leaks, no amount of policy writing will save you."
+    },
+    {
+      "type": "p",
+      "text": "The mental shift that matters is this: your client is untrusted by definition. A user can call your REST endpoint directly with curl, skip your UI, and send any payload they want. So any check that lives only in Flutter or React is a user experience decision, not a security decision. The database has to be the one saying no."
+    },
+    {
+      "type": "h3",
+      "text": "Policies Are Code, So Write Them Like Code"
+    },
+    {
+      "type": "p",
+      "text": "Row level security is deny-by-default. The moment you enable it on a table, every operation returns nothing until you write a policy that allows it. That default is a gift, because it forces you to be explicit about each operation instead of assuming the happy path. A table usually needs separate policies for select, insert, update, and delete, and the subtle part is the difference between USING and WITH CHECK. USING filters which existing rows a user can see or modify. WITH CHECK validates the row they are trying to write."
+    },
+    {
+      "type": "p",
+      "text": "For a table where each row belongs to a user, the pattern is short but easy to get wrong: a select policy comparing the owner column to auth.uid(), an insert policy with a WITH CHECK that forces the owner column to equal auth.uid() so nobody can create rows on someone else's behalf, and an update policy that applies both clauses so a user cannot reassign a row to another account. Miss the WITH CHECK on update and you have built a quiet privilege escalation."
+    },
+    {
+      "type": "blockquote",
+      "text": "A policy you have not tested with two different users is a policy you have not written.",
+      "author": "Roshan Lal Yogi"
+    },
+    {
+      "type": "h3",
+      "text": "The Recursive Policy Trap"
+    },
+    {
+      "type": "p",
+      "text": "The first time a policy genuinely bites you, it is usually because it references the same table it protects. A policy on a memberships table that checks whether the caller is a member of the team by querying memberships will loop, and Postgres will stop it with a recursive policy error or a permission denied that is hard to read. The fix is to move the lookup into a security definer function that runs with elevated privileges, or to store the relevant claims in the JWT so the policy can read them without touching the table at all."
+    },
+    {
+      "type": "p",
+      "text": "Performance deserves the same attention. Policy predicates run on every row the query touches, so if a policy calls auth.uid() repeatedly, wrap it as a scalar subquery so it is evaluated once instead of per row. Index the columns that appear in your policies, not just the ones in your where clauses. A policy that is correct but scans a million rows is a policy that will eventually be disabled under pressure."
+    },
+    {
+      "type": "h3",
+      "text": "Testing the Boundary, Not the Happy Path"
+    },
+    {
+      "type": "p",
+      "text": "The only way to know a policy works is to attack it from the outside. I like a small set of tests that sign in as two different users and assert that the second user's select returns an empty array, that an insert with a forged owner column fails, and that an update attempting to change ownership is rejected. Then run the same queries with the anon role and confirm they return nothing. If a table has RLS enabled but no policies, that is a deliberate decision and should be documented, not an accident discovered in production."
+    },
+    {
+      "type": "p",
+      "text": "There is also a habit worth building before every migration: check that every new table has RLS turned on, that no policy was left as a permissive true while debugging, and that the service role key exists only in server-side environments. These three checks catch an embarrassing number of real problems."
+    },
+    {
+      "type": "h3",
+      "text": "Where the Client Ends"
+    },
+    {
+      "type": "p",
+      "text": "Row level security solves row-level access, and that is all it solves. It will not enforce a payment going through only once, it will not rate limit a signup endpoint, and it will not stop a determined user from calling a function with parameters you never expected. Those invariants belong in a server layer, whether that is FastAPI or an edge function, where you control the execution environment. The clean split is that the database guards the shape of who can see what, and the server guards the rules of what is allowed to happen."
+    },
+    {
+      "type": "p",
+      "text": "Security is the feature nobody notices when it works. The anon key being public is not a problem to hide. It is a prompt to write the policies carefully, test them with real users, and let the database be the thing that says no."
+    }
+  ]
+}
