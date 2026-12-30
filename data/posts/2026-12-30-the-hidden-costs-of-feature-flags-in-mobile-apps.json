@@ -1,0 +1,53 @@
+{
+  "id": 72,
+  "title": "The Hidden Costs of Feature Flags in Mobile Apps",
+  "excerpt": "Feature flags promise safe rollouts, but they can quietly accumulate technical debt if not managed deliberately.",
+  "date": "December 30, 2026",
+  "content": [
+    {
+      "type": "p",
+      "text": "I first reached for feature flags when a last‑minute design change threatened a release deadline. The flag let us ship the new UI behind a toggle, and the team breathed a sigh of relief. Six months later, the same flag was still in the codebase, guarded by a comment that read \"TODO: remove after launch.\" It never got removed."
+    },
+    {
+      "type": "h3",
+      "text": "Flags Multiply Faster Than Features"
+    },
+    {
+      "type": "p",
+      "text": "Each flag adds a branch in the execution path. In a Flutter app that runs on iOS, Android, and the web, a single flag can create three distinct runtime behaviors. When you have dozens of flags, the combinatorial explosion makes automated testing feel like a game of whack‑a‑mole. I learned this the hard way while working on Bolo AI, where a flag for \"experimental voice model\" interacted with another flag for \"offline mode\" and produced a crash only on low‑end Android devices."
+    },
+    {
+      "type": "h3",
+      "text": "The Silent Coupling Between Flags and Architecture"
+    },
+    {
+      "type": "p",
+      "text": "Flags often leak into the domain layer. A repository method might check a flag before deciding whether to hit the network or read from Hive. That coupling means a change in the flag’s semantics ripples through data, UI, and even analytics. In CaseLens, a flag that toggled \"semantic search v2\" forced us to duplicate the entire search pipeline instead of composing a strategy object. The duplication inflated the codebase and made refactoring risky."
+    },
+    {
+      "type": "blockquote",
+      "text": "A feature flag is a decision you postpone; a forgotten flag is a decision you never made.",
+      "author": "Me, after a late‑night debug session"
+    },
+    {
+      "type": "h3",
+      "text": "Practical Guardrails I Now Use"
+    },
+    {
+      "type": "p",
+      "text": "First, every flag gets an expiration date in the issue tracker. If the date passes without a removal PR, the flag is treated as a bug. Second, I keep flags out of the domain by wrapping them in a thin \"FeatureGate\" service that the UI layer consumes. The service returns a simple enum (Enabled, Disabled, Rollout) and the rest of the app never sees a raw boolean. Third, I write a single integration test per flag that exercises the two most critical paths — flag on and flag off — and run it on every CI build for each platform."
+    },
+    {
+      "type": "h3",
+      "text": "When to Say No to a Flag"
+    },
+    {
+      "type": "p",
+      "text": "If a change can be shipped behind a small, well‑scoped A/B test with a clear hypothesis and a removal plan, a flag is justified. If the flag is a band‑aid for incomplete architecture, it’s a sign to invest in proper abstraction instead. Lately, I’ve been replacing long‑lived flags with feature‑toggles that are driven by a remote config service (like Firebase Remote Config) and automatically expire after a configurable window. That forces the team to revisit the decision rather than let it rot."
+    },
+    {
+      "type": "p",
+      "text": "Feature flags are a powerful tool, but like any power tool they demand respect. The hidden cost isn’t the flag itself — it’s the discipline required to retire it. Treat every flag as a temporary loan against future complexity, and you’ll keep the codebase healthy enough to ship the next big thing without dragging the past along."
+    }
+  ]
+}
