@@ -76,7 +76,7 @@ export function AppScreen({ src, currentPath, device, onClose }: AppScreenProps)
       root.style.fontSize = `${px.toFixed(2)}px`;
     };
     fitText();
-    // The frame springs to its new size after a device switch, so measure again once it settles.
+    // The frame eases to its new size after a device switch, so measure again once it settles.
     const settled = window.setTimeout(fitText, 700);
     window.addEventListener("resize", fitText);
     return () => {

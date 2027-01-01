@@ -3,6 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { WidgetCard } from "./WidgetCard";
 
+const tagStyle = "rounded-md bg-mono-900 px-2 py-1 text-xs text-accent-amber";
+
 /** Full-bleed photo widget: the app screens fill the card, the title sits on a gradient. */
 export function FeaturedProjectWidget({ horizontal }: { horizontal: boolean }) {
   return (
@@ -20,10 +22,10 @@ export function FeaturedProjectWidget({ horizontal }: { horizontal: boolean }) {
         // The artwork's left third repeats the name: zoom onto the phone screens on
         // small frames, and fade it out behind the text on the wide one.
         className={cn(
-          "object-cover transition-transform duration-700 ease-settle",
+          "object-cover",
           horizontal
-            ? "object-[50%_40%] motion-safe:group-hover:scale-[1.04]"
-            : "origin-right scale-[1.3] object-right motion-safe:group-hover:scale-[1.36]"
+            ? "object-[50%_40%]"
+            : "origin-right scale-[1.3] object-right"
         )}
       />
       <div
@@ -36,20 +38,19 @@ export function FeaturedProjectWidget({ horizontal }: { horizontal: boolean }) {
         )}
       />
 
-      <span className="absolute top-3 left-3 rounded-full bg-black/45 px-2.5 py-1 font-mono text-[10px] font-medium tracking-widest text-accent-amber uppercase backdrop-blur-md">
-        Featured
-      </span>
-      <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition duration-300 ease-settle group-hover:bg-accent-amber group-hover:text-black">
-        <ArrowUpRight
-          className="h-4 w-4 transition-transform duration-300 ease-settle motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-          aria-hidden
-        />
+      {!horizontal && <span className={cn(tagStyle, "absolute top-3 left-3")}>Featured</span>}
+      <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-mono-800 text-white transition-colors group-hover:bg-accent-amber group-hover:text-black">
+        <ArrowUpRight className="h-4 w-4" aria-hidden />
       </span>
 
       <div className={cn("absolute", horizontal ? "inset-y-0 left-0 flex w-1/2 flex-col justify-center p-8" : "inset-x-0 bottom-0 p-4")}>
-        <h2 className={cn("font-display leading-tight text-white", horizontal ? "text-4xl" : "text-xl")}>
-          Bolo AI
-        </h2>
+        <div className="flex items-center gap-3">
+          <h2 className={cn("font-display leading-tight text-white", horizontal ? "text-4xl" : "text-xl")}>
+            Bolo AI
+          </h2>
+          {/* The wide card is too short for the tag to sit above the title. */}
+          {horizontal && <span className={tagStyle}>Featured</span>}
+        </div>
         <p className={cn("mt-1 text-white/70", horizontal ? "mt-2 max-w-sm text-sm leading-relaxed" : "text-xs")}>
           {horizontal
             ? "A voice assistant for Android. Speak naturally and it makes calls, sets alarms and plays music for you."

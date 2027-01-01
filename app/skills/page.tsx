@@ -88,7 +88,7 @@ function SkillRow({ skill }: { skill: Skill }) {
           {skill.internships?.map((company) => (
             <li key={company}>
               <Link href={`/journey#${slugify(company)}`} className={cn(linkStyle, "gap-1.5")}>
-                <Briefcase className="h-3.5 w-3.5 text-accent-blue" aria-hidden />
+                <Briefcase className="h-4 w-4 text-muted" aria-hidden />
                 {company}
                 <span className="sr-only"> internship</span>
               </Link>

@@ -26,9 +26,7 @@ export function DeviceSwitcher({
     <div
       className={cn(
         "flex items-center gap-1 p-1 rounded-full",
-        "bg-white/60 dark:bg-black/40 backdrop-blur-md",
-        "border border-black/10 dark:border-white/10",
-        "shadow-sm",
+        "border border-mono-200 bg-mono-100 dark:border-mono-800 dark:bg-mono-900",
         className
       )}
     >
@@ -42,11 +40,11 @@ export function DeviceSwitcher({
             onClick={() => onChange(device.id)}
             className={cn(
               "relative flex items-center justify-center w-10 h-10 rounded-full",
-              "text-sm font-medium transition duration-200 active:scale-90",
+              "text-sm font-medium transition-[color,scale] active:scale-[0.97]",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue",
               isActive
                 ? "text-mono-950 dark:text-mono-50"
-                : "text-mono-500 hover:text-mono-900 dark:hover:text-mono-100"
+                : "text-muted hover:text-mono-900 dark:hover:text-mono-100"
             )}
             aria-label={`Switch to ${device.label} view`}
             aria-pressed={isActive}
@@ -54,11 +52,11 @@ export function DeviceSwitcher({
             {isActive && (
               <motion.div
                 layoutId="device-switcher-active"
-                className="absolute inset-0 rounded-full bg-white dark:bg-mono-800 shadow-md border border-black/5 dark:border-white/5"
-                transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                className="absolute inset-0 rounded-full border border-mono-200 bg-white dark:border-mono-700 dark:bg-mono-800"
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               />
             )}
-            <Icon className="relative z-10 w-4 h-4" />
+            <Icon className="relative z-10 w-4 h-4" aria-hidden />
           </button>
         );
       })}

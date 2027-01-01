@@ -121,7 +121,7 @@ const cardFocus =
   "has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-4 has-[h3_a:focus-visible]:outline-accent-amber";
 
 const arrowStyle =
-  "h-5 w-5 shrink-0 text-mono-500 transition duration-300 ease-settle group-hover:text-accent-amber motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5";
+  "h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-amber-700 dark:group-hover:text-accent-amber";
 
 /** Brings out the figure a highlight opens with, such as "65%". */
 function Highlight({ text }: { text: string }) {
@@ -129,7 +129,7 @@ function Highlight({ text }: { text: string }) {
   if (!figure) return text;
   return (
     <>
-      <strong className="font-semibold tabular-nums text-amber-700 dark:text-accent-amber">{figure}</strong>
+      <strong className="font-medium tabular-nums text-amber-700 dark:text-accent-amber">{figure}</strong>
       {text.slice(figure.length)}
     </>
   );
@@ -141,14 +141,14 @@ function FeaturedProject({ project, priority }: { project: (typeof featuredProje
       id={slugify(project.title)}
       className={`group target-flash relative flex scroll-mt-6 flex-col rounded-3xl [--flash-color:var(--accent-amber)] md:scroll-mt-24 ${cardFocus}`}
     >
-      <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-mono-100 ring-1 ring-mono-200 transition duration-500 ease-settle group-hover:ring-accent-amber/50 dark:bg-mono-900 dark:ring-mono-800 dark:group-hover:ring-accent-amber/40">
+      <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-mono-100 ring-1 ring-mono-200 transition-shadow group-hover:ring-accent-amber/50 dark:bg-mono-900 dark:ring-mono-800 dark:group-hover:ring-accent-amber/40">
         <Image
           src={project.image}
           alt={`${project.title} preview`}
           fill
           preload={priority}
           sizes="(min-width: 1152px) 520px, (min-width: 768px) 50vw, 100vw"
-          className={cn("object-cover transition-transform duration-700 ease-settle motion-safe:group-hover:scale-[1.03]")}
+          className="object-cover"
         />
       </div>
 
@@ -158,7 +158,7 @@ function FeaturedProject({ project, priority }: { project: (typeof featuredProje
             {project.title}
           </a>
         </h3>
-        <span className="shrink-0 text-sm text-mono-500">{project.subtitle}</span>
+        <span className="shrink-0 text-sm text-muted">{project.subtitle}</span>
       </div>
       <p className="mt-2 leading-relaxed text-mono-600 dark:text-mono-400">{project.summary}</p>
       <p className="mt-3 text-sm text-mono-700 dark:text-mono-300">

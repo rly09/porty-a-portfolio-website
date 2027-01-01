@@ -28,7 +28,7 @@ export function WidgetCard({ href, children, className, order = 0 }: WidgetCardP
       className={cn(
         "group relative block animate-widget-enter overflow-hidden rounded-2xl",
         "border border-mono-200 bg-white dark:border-mono-800 dark:bg-mono-900",
-        "transition duration-300 ease-settle hover:border-mono-400 active:scale-[0.97] dark:hover:border-mono-600",
+        "transition-[border-color,scale] hover:border-mono-400 active:scale-[0.97] dark:hover:border-mono-600",
         "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-blue",
         className
       )}

@@ -53,7 +53,7 @@ export function BlogList({ posts, topic, page }: BlogListProps) {
   return (
     <>
       <nav aria-label="Filter by topic" className="mb-6">
-        <ul className="-ml-3.5 flex flex-wrap gap-1">
+        <ul className="-ml-3 flex flex-wrap gap-1">
           {filters.map(({ id, label, count }) => (
             <li key={label}>
               <Link
@@ -61,7 +61,7 @@ export function BlogList({ posts, topic, page }: BlogListProps) {
                 scroll={false}
                 aria-current={id === topic ? "true" : undefined}
                 className={cn(
-                  "inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm transition-colors",
+                  "inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors",
                   focusRing,
                   id === topic
                     ? "border-mono-950 bg-mono-950 text-mono-50 dark:border-mono-50 dark:bg-mono-50 dark:text-mono-950"
@@ -69,7 +69,7 @@ export function BlogList({ posts, topic, page }: BlogListProps) {
                 )}
               >
                 {label}
-                <span className="text-xs tabular-nums opacity-60">{count}</span>
+                <span className="text-xs tabular-nums opacity-70">{count}</span>
               </Link>
             </li>
           ))}
@@ -80,7 +80,7 @@ export function BlogList({ posts, topic, page }: BlogListProps) {
         {visible.map((post) => (
           <li key={post.slug} className="border-t border-mono-200 dark:border-mono-800">
             <Link href={`/blog/${post.slug}`} className={cn("group block py-6", focusRing)}>
-              <p className="font-mono text-xs text-mono-500">
+              <p className="font-mono text-xs text-muted">
                 {post.date} · {post.readTime}
               </p>
               <h2 className="mt-2 font-display text-xl leading-snug text-mono-950 transition-colors group-hover:text-emerald-700 md:text-2xl dark:text-mono-50 dark:group-hover:text-accent-emerald">

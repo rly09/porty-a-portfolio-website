@@ -18,6 +18,8 @@ const RESERVED_HEIGHT = 190;
 // On short screens the page scrolls rather than shrinking the text any further.
 const MIN_FIT_SCALE = 0.85;
 const MAX_SCALE = 1.25;
+// How the frame changes from one device to the next.
+const MORPH = { duration: 0.5, ease: [0.22, 1, 0.36, 1] } as const;
 
 export function DeviceFrame({ children, overlay }: { children: ReactNode; overlay?: ReactNode }) {
   const { device } = useDevice();
@@ -59,7 +61,7 @@ export function DeviceFrame({ children, overlay }: { children: ReactNode; overla
           height: currentStyle.height,
           scale,
         }}
-        transition={{ type: "spring", stiffness: 200, damping: 25, mass: 1 }}
+        transition={MORPH}
         style={{ transformOrigin: "top center" }}
         className="relative flex shrink-0 items-center justify-center"
       >
@@ -85,7 +87,7 @@ export function DeviceFrame({ children, overlay }: { children: ReactNode; overla
           animate={{
             borderRadius: currentStyle.borderRadius,
           }}
-          transition={{ type: "spring", stiffness: 200, damping: 25, mass: 1 }}
+          transition={MORPH}
           style={{ willChange: "border-radius" }}
           className={cn(
             "w-full h-full relative overflow-hidden bg-white dark:bg-black",
@@ -104,7 +106,7 @@ export function DeviceFrame({ children, overlay }: { children: ReactNode; overla
             animate={{
               borderRadius: currentStyle.innerBorderRadius,
             }}
-            transition={{ type: "spring", stiffness: 200, damping: 25, mass: 1 }}
+            transition={MORPH}
             className={cn(
               "absolute overflow-hidden bg-mono-50 dark:bg-[#0f0f0f] flex flex-col",
               device === "mobile" ? "inset-2 md:inset-2.5" : "inset-2.5 md:inset-3"
@@ -122,7 +124,7 @@ export function DeviceFrame({ children, overlay }: { children: ReactNode; overla
 
             {/* Desktop Window Controls */}
             {device === "desktop" && (
-              <div className="absolute top-0 left-0 w-full h-8 bg-mono-200/50 dark:bg-white/5 border-b border-black/5 dark:border-white/5 z-40 flex items-center px-4 gap-1.5 backdrop-blur-md">
+              <div className="absolute top-0 left-0 w-full h-8 bg-mono-200/50 dark:bg-white/5 border-b border-black/5 dark:border-white/5 z-40 flex items-center px-4 gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-full bg-red-400/80 dark:bg-white/20" />
                 <div className="w-2.5 h-2.5 rounded-full bg-amber-400/80 dark:bg-white/20" />
                 <div className="w-2.5 h-2.5 rounded-full bg-green-400/80 dark:bg-white/20" />

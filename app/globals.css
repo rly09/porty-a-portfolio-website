@@ -18,6 +18,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-border: var(--border);
+  --color-muted: var(--muted);
 
   --color-accent-blue: var(--accent-blue);
   --color-accent-amber: var(--accent-amber);
@@ -31,11 +32,12 @@
   --animate-page-enter: enter 0.5s var(--ease-settle) backwards;
   --animate-widget-enter: enter 0.45s var(--ease-settle) backwards;
   --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: var(--ease-settle);
 
   @keyframes enter {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(12px);
     }
   }
 }
@@ -44,6 +46,7 @@
   --background: #fcfcfc;
   --foreground: #1a1a1a;
   --border: #e8e8e8;
+  --muted: #6f6f6f;
   --accent-blue: #3b82f6;
   --accent-amber: #f59e0b;
   --accent-emerald: #10b981;
@@ -54,6 +57,7 @@
   --background: #0f0f0f;
   --foreground: #eeeeee;
   --border: #2a2a2a;
+  --muted: #8a8a8a;
   --accent-blue: #60a5fa;
   --accent-amber: #fbbf24;
   --accent-emerald: #34d399;
@@ -79,6 +83,10 @@ body {
 }
 
 @layer base {
+  /* One stroke for every icon. */
+  .lucide {
+    stroke-width: 1.5;
+  }
   h1, h2, h3 {
     text-wrap: balance;
   }

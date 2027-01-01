@@ -8,7 +8,7 @@ const PHOTO: string | null = "/assets/profile.jpg";
 
 export function Avatar() {
   return (
-    <span className="relative block h-10 w-10 overflow-hidden rounded-full ring-1 ring-mono-200 transition duration-300 ease-settle group-hover:ring-2 group-hover:ring-accent-amber motion-safe:group-hover:scale-105 dark:ring-mono-700">
+    <span className="relative block h-10 w-10 overflow-hidden rounded-full ring-1 ring-mono-200 transition-shadow group-hover:ring-accent-amber dark:ring-mono-700 dark:group-hover:ring-accent-amber">
       {PHOTO ? (
         <Image src={PHOTO} alt="Roshan Lal Yogi" fill sizes="40px" preload className="object-cover" />
       ) : (

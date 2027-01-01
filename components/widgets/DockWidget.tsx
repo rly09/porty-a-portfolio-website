@@ -2,7 +2,7 @@ import { FileText, Mail } from "lucide-react";
 import { EMAIL_HREF, SOCIAL_LINKS } from "@/lib/social";
 
 const item =
-  "flex h-12 w-12 items-center justify-center rounded-xl text-mono-700 transition duration-200 hover:-translate-y-0.5 hover:bg-mono-200 hover:text-mono-950 active:scale-95 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-blue dark:text-mono-300 dark:hover:bg-mono-700 dark:hover:text-mono-50";
+  "flex h-12 w-12 items-center justify-center rounded-[10px] text-mono-700 transition-[color,background-color,scale] hover:bg-mono-200 hover:text-mono-950 active:scale-[0.97] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-blue dark:text-mono-300 dark:hover:bg-mono-700 dark:hover:text-mono-50";
 
 /** Contact links and résumé as icons, styled as the device's dock. */
 export function DockWidget() {

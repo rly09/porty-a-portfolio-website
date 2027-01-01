@@ -20,9 +20,9 @@ export function NavWidget({ href, title, caption, icon: Icon, iconClassName, hov
     <WidgetCard
       href={href}
       order={order}
-      className={cn("flex p-3", compact ? "items-center gap-3" : "h-[116px] flex-col justify-between", hoverClassName)}
+      className={cn("flex p-3", compact ? "items-center gap-3" : "h-29 flex-col justify-between", hoverClassName)}
     >
-      <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 ease-settle motion-safe:group-hover:scale-110", iconClassName)}>
+      <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", iconClassName)}>
         <Icon className="h-5 w-5" aria-hidden />
       </span>
       <span>

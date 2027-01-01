@@ -36,17 +36,15 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggleTheme}
       className={cn(
         "relative flex items-center justify-center w-10 h-10 rounded-full",
-        "bg-white/10 dark:bg-black/10 backdrop-blur-md",
-        "border border-black/10 dark:border-white/10",
-        "transition-transform hover:scale-110 active:scale-95",
-        "shadow-sm",
+        "border border-mono-200 dark:border-mono-800",
+        "transition-[background-color,scale] hover:bg-mono-100 active:scale-[0.97] dark:hover:bg-mono-800",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue",
         className
       )}
       aria-label="Toggle theme"
     >
-      <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0 text-foreground" />
-      <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100 text-foreground" />
+      <Sun className="h-5 w-5 rotate-0 scale-100 transition-transform duration-300 dark:-rotate-90 dark:scale-0 text-foreground" />
+      <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-transform duration-300 dark:rotate-0 dark:scale-100 text-foreground" />
     </button>
   );
 }

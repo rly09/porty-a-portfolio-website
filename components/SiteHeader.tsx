@@ -43,8 +43,8 @@ export function SiteHeader() {
         </Link>
         {/* On the home page the headline sits in the bar, centred between photo and toggle. */}
         {pathname === "/" && (
-          <h1 className="absolute left-1/2 max-w-[calc(100%-136px)] -translate-x-1/2 text-center font-display text-[13px] leading-tight min-[360px]:whitespace-nowrap tracking-tight text-balance text-mono-950 sm:text-lg md:text-xl dark:text-mono-50">
-            Hey, I&apos;m Roshan. <span className="text-mono-500">My code works. Mostly.</span>
+          <h1 className="absolute left-1/2 max-w-[calc(100%-136px)] -translate-x-1/2 text-center font-display text-[13px] leading-tight min-[390px]:whitespace-nowrap text-balance text-mono-950 sm:text-lg md:text-xl dark:text-mono-50">
+            Hey, I&apos;m Roshan. <span className="text-muted max-[389px]:block">My code works. Mostly.</span>
           </h1>
         )}
         {/* The home page links to every section from inside the device frame. */}
@@ -71,7 +71,7 @@ export function SiteHeader() {
                         <motion.span
                           layoutId="site-nav-active"
                           className="absolute inset-x-0 -bottom-px h-0.5 bg-mono-950 dark:bg-mono-50"
-                          transition={{ type: "spring", bounce: 0.15, duration: 0.5 }}
+                          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                         />
                       )}
                     </Link>
