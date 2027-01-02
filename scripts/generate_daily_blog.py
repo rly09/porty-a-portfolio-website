@@ -37,7 +37,6 @@ Core Technologies: Flutter, Kotlin, Jetpack Compose, Next.js, React, Supabase, P
 
 Projects in Portfolio:
 - Farmaish (formerly Bolo AI): Voice assistant for Android in English and Hindi that opens apps, starts calls, sets reminders and sends messages after the user confirms them (Flutter, Kotlin, Riverpod, Hive, Gemini API, Groq).
-- CaseLens: Legal intelligence platform with semantic search over court judgments from 1950 to 2024 (Flutter, FastAPI, NLP, vector search).
 - CodeLoom Explorer: Privacy-first VS Code extension generating interactive 2D knowledge graphs of codebase dependencies (AST, React Flow).
 - Chanakya: Legal intelligence platform predicting legal outcomes using historical case data (Flutter, FastAPI, FAISS, Linear Regression).
 - SyncMind: Chrome extension transferring conversation context between Claude, ChatGPT, Gemini, and Perplexity (Plasmo Framework, React, Tailwind CSS).

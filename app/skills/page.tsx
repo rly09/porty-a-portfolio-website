@@ -19,7 +19,7 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
   {
     title: "Mobile apps",
     skills: [
-      { name: "Flutter", projects: ["Farmaish", "CaseLens", "Career Verse"], moreProjects: 7, internships: ["Trucxo", "Spazorlabs"] },
+      { name: "Flutter", projects: ["Farmaish", "Chanakya", "Career Verse"], moreProjects: 6, internships: ["Trucxo", "Spazorlabs"] },
       { name: "Kotlin and Jetpack Compose", internships: ["Samsung R&D"] },
       { name: "Riverpod", projects: ["Farmaish", "ROT", "DaySutra"] },
       { name: "BLoC", projects: ["Mil", "Car Rental Luxury"] },
@@ -34,8 +34,8 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
       { name: "LLM integration", projects: ["Farmaish", "SyncMind", "LedgerLens"] },
       { name: "Prompt engineering", projects: ["Farmaish", "SyncMind"] },
       { name: "MCP servers", projects: ["Pannier"] },
-      { name: "NLP and semantic search", projects: ["CaseLens", "Pannier"] },
-      { name: "Vector search", projects: ["CaseLens", "Chanakya"] },
+      { name: "NLP and semantic search", projects: ["Pannier"] },
+      { name: "Vector search", projects: ["Chanakya"] },
       { name: "Computer vision", internships: ["Samsung R&D"] },
       { name: "Scikit-learn", projects: ["Chennai House Prices"] },
     ],
@@ -57,7 +57,7 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
     title: "Backend and data",
     skills: [
       { name: "Python", projects: ["Pannier", "LedgerLens", "Chennai House Prices"] },
-      { name: "FastAPI", projects: ["CaseLens", "Chanakya", "LedgerLens"] },
+      { name: "FastAPI", projects: ["Chanakya", "LedgerLens"] },
       { name: "Supabase", projects: ["Career Verse"], internships: ["Spazorlabs"] },
       { name: "Firebase", projects: ["Mil"], internships: ["Trucxo"] },
       { name: "PostgreSQL", projects: ["LedgerLens"] },

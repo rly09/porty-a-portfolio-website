@@ -60,19 +60,6 @@ const featuredProjects: FeaturedProjectData[] = [
     href: "https://github.com/rly09/farmaish",
   },
   {
-    title: "CaseLens",
-    subtitle: "Legal intelligence platform",
-    summary: "Describe a case in plain language and find similar court judgments from 1950 to 2024, with insights on how they were decided.",
-    highlights: [
-      "60% less time on manual legal research",
-      "70% more relevant results than keyword search",
-      "50% faster case assessment",
-    ],
-    tags: ["Flutter", "FastAPI", "NLP", "Vector Search"],
-    image: "/assets/caselens-cover.jpg",
-    href: "https://github.com/rly09/caselens",
-  },
-  {
     title: "CodeLoom Explorer",
     subtitle: "VS Code extension",
     summary: "Turns a codebase into an interactive dependency graph, parsed locally so your code never leaves your machine.",
@@ -263,7 +250,7 @@ function ProjectRow({ project }: { project: (typeof moreProjects)[number] }) {
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Pannier, SRM Campus Walk, Farmaish, CaseLens and more apps, extensions and web projects by Roshan Lal Yogi.",
+  description: "Pannier, SRM Campus Walk, Farmaish, CodeLoom Explorer and more apps, extensions and web projects by Roshan Lal Yogi.",
 };
 
 export default function ProjectsPage() {
@@ -271,7 +258,7 @@ export default function ProjectsPage() {
     <div className="mx-auto max-w-6xl px-6 py-10 md:px-12 md:py-16">
       <main>
         <PageHeader title="Projects" accent="amber">
-          Six projects I&apos;d show you first, then everything else.
+          Five projects I&apos;d show you first, then everything else.
         </PageHeader>
 
         <section aria-labelledby="featured-heading">
