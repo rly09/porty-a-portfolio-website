@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Roshan Lal Yogi's portfolio
 
-## Getting Started
+The code behind [roshanlalyogi.dev](https://roshanlalyogi.dev): my projects, skills, work history and blog.
 
-First, run the development server:
+Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Framer Motion, and hosted on Vercel.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000`. Before pushing, run `npm run lint` and `npm run build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | Contents |
+|---|---|
+| `app/projects/page.tsx` | The project list |
+| `app/skills/page.tsx` | Skills and the projects that use them |
+| `app/journey` | Work history |
+| `data/posts` | Blog posts, one JSON file each |
+| `components` | Shared parts, including the home page showcase |
+| `public/assets` | Images |
 
-## Learn More
+Project titles on the skills page must match the ones on the projects page, because the links depend on them.
 
-To learn more about Next.js, take a look at the following resources:
+## The blog
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A GitHub Action runs `scripts/generate_daily_blog.py` every day. It writes a post with an AI model through OpenRouter and commits it to `data/posts`. It needs an `OPENROUTER_API_KEY` secret in the repository settings.
