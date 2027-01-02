@@ -19,9 +19,9 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
   {
     title: "Mobile apps",
     skills: [
-      { name: "Flutter", projects: ["Bolo AI", "CaseLens", "Career Verse"], moreProjects: 6, internships: ["Trucxo", "Spazorlabs"] },
+      { name: "Flutter", projects: ["Bolo AI", "CaseLens", "Career Verse"], moreProjects: 7, internships: ["Trucxo", "Spazorlabs"] },
       { name: "Kotlin and Jetpack Compose", internships: ["Samsung R&D"] },
-      { name: "Riverpod", projects: ["Bolo AI", "ROT", "Car Rental Luxury"] },
+      { name: "Riverpod", projects: ["Bolo AI", "ROT", "DaySutra"] },
       { name: "BLoC", projects: ["Mil"] },
     ],
   },
@@ -29,8 +29,9 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
     title: "AI and machine learning",
     skills: [
       { name: "Gemini API", projects: ["Bolo AI"] },
-      { name: "LLM integration", projects: ["Bolo AI", "SyncMind"] },
+      { name: "LLM integration", projects: ["Bolo AI", "SyncMind", "LedgerLens"] },
       { name: "Prompt engineering", projects: ["Bolo AI", "SyncMind"] },
+      { name: "MCP servers", projects: ["Pannier"] },
       { name: "NLP and semantic search", projects: ["CaseLens"] },
       { name: "Vector search", projects: ["CaseLens", "Chanakya"] },
       { name: "Computer vision", internships: ["Samsung R&D"] },
@@ -40,10 +41,11 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
   {
     title: "Extensions and web",
     skills: [
-      { name: "Chrome extensions", projects: ["SyncMind"] },
+      { name: "Chrome extensions", projects: ["Pannier", "SyncMind", "Goal before Scroll"] },
       { name: "VS Code extensions", projects: ["CodeLoom Explorer"] },
-      { name: "React", projects: ["CodeLoom Explorer", "SyncMind"] },
-      { name: "TypeScript", projects: ["SyncMind"] },
+      { name: "Three.js", projects: ["SRM Campus Walk"] },
+      { name: "React", projects: ["CodeLoom Explorer", "SyncMind", "LedgerLens"] },
+      { name: "TypeScript", projects: ["Pannier", "SyncMind"] },
     ],
   },
   {
@@ -51,7 +53,7 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
     skills: [
       { name: "Supabase", projects: ["Bolo AI", "Career Verse"], internships: ["Spazorlabs"] },
       { name: "Firebase", projects: ["Mil"], internships: ["Trucxo"] },
-      { name: "FastAPI", projects: ["CaseLens", "Chanakya"] },
+      { name: "FastAPI", projects: ["CaseLens", "Chanakya", "LedgerLens"] },
       { name: "REST APIs, BLE and IoT", internships: ["Samsung R&D"] },
     ],
   },

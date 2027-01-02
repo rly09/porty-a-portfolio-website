@@ -1,11 +1,51 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Download, Globe } from "lucide-react";
 import Image from "next/image";
 import { Footer } from "@/components/Footer";
 import { cn, slugify } from "@/lib/utils";
 import { PageHeader } from "@/components/PageHeader";
 
-const featuredProjects = [
+interface FeaturedProjectData {
+  title: string;
+  subtitle: string;
+  summary: string;
+  highlights: string[];
+  tags: string[];
+  image: string;
+  /** Where the card leads: the code, or the live site when the code is private. */
+  href: string;
+  download?: string;
+  website?: string;
+}
+
+const featuredProjects: FeaturedProjectData[] = [
+  {
+    title: "Pannier",
+    subtitle: "Local-first AI workspace",
+    summary: "Carries your goals, decisions and sources from one AI tool to the next, and finds the right passage in your PDFs, page number included.",
+    highlights: [
+      "Your documents stay on your computer",
+      "Works with ChatGPT, Claude, Gemini and Perplexity",
+      "Desktop app, browser side panel and MCP server",
+    ],
+    tags: ["Python", "MCP", "TypeScript", "Chrome MV3"],
+    image: "/assets/pannier-cover.jpg",
+    href: "https://github.com/rly09/TokenLess",
+    website: "https://tokenless-eight.vercel.app",
+  },
+  {
+    title: "SRM Campus Walk",
+    subtitle: "3D world in the browser",
+    summary: "An unofficial 3D version of the SRM Kattankulathur campus. Walk it, ride a scooter or take the shuttle, on a laptop or a phone.",
+    highlights: [
+      "Over 100 characters who react to what you do",
+      "Finds the way to any building and shows the walking time",
+      "Ten campus errands to get your attendance up to 75%",
+    ],
+    tags: ["Three.js", "JavaScript", "Vite", "OpenStreetMap"],
+    image: "/assets/srm-campus-walk-cover.jpg",
+    href: "https://srm-campus-walk.vercel.app",
+  },
   {
     title: "Bolo AI",
     subtitle: "Voice assistant for Android",
@@ -17,7 +57,7 @@ const featuredProjects = [
     ],
     tags: ["Flutter", "Gemini API", "Supabase", "Riverpod", "Hive"],
     image: "/assets/boloai.png",
-    repo: "https://github.com/rly09/hey_bolo",
+    href: "https://github.com/rly09/boloai",
   },
   {
     title: "CaseLens",
@@ -30,7 +70,7 @@ const featuredProjects = [
     ],
     tags: ["Flutter", "FastAPI", "NLP", "Vector Search"],
     image: "/assets/caselens-cover.jpg",
-    repo: "https://github.com/rly09/caselens",
+    href: "https://github.com/rly09/caselens",
   },
   {
     title: "CodeLoom Explorer",
@@ -43,7 +83,7 @@ const featuredProjects = [
     ],
     tags: ["VS Code API", "Tree-sitter", "React Flow"],
     image: "/assets/codeloom-cover.jpg",
-    repo: "https://github.com/rly09/codeloom",
+    href: "https://github.com/rly09/codeloom",
     download: "https://marketplace.visualstudio.com/items?itemName=rly09.codeloom-rly09",
   },
   {
@@ -57,11 +97,29 @@ const featuredProjects = [
     ],
     tags: ["Chrome MV3", "Plasmo", "React", "TypeScript"],
     image: "/assets/syncmind.png",
-    repo: "https://github.com/rly09/syncmind",
+    href: "https://github.com/rly09/syncmind",
   },
 ];
 
 const moreProjects = [
+  {
+    title: "LedgerLens",
+    description: "Matches payments to settlements and explains every one that doesn't add up.",
+    tags: ["Next.js", "FastAPI", "LLM"],
+    repo: "https://github.com/rly09/ledger-lens",
+  },
+  {
+    title: "Goal before Scroll",
+    description: "Chrome extension that swaps distracting sites for a meme and a reminder of your goal.",
+    tags: ["Chrome MV3", "JavaScript"],
+    repo: "https://github.com/rly09/goal-before-scroll",
+  },
+  {
+    title: "DaySutra",
+    description: "Offline daily checklist with home screen widgets and sarcastic reminders.",
+    tags: ["Flutter", "Riverpod", "Hive"],
+    repo: "https://github.com/rly09/daysutra",
+  },
   {
     title: "Chanakya",
     description: "Legal intelligence platform that analyzes past cases and statutes to predict outcomes.",
@@ -81,7 +139,7 @@ const moreProjects = [
     description: "Tracks your daily screen time and roasts you for it.",
     tags: ["Flutter", "Riverpod"],
     image: "/assets/rot.png",
-    repo: "https://github.com/rly09/phoneshame",
+    repo: "https://github.com/rly09/rot",
   },
   {
     title: "Chennai House Prices",
@@ -115,6 +173,8 @@ const moreProjects = [
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-amber";
+// Sits above the stretched link, so it stays clickable on its own.
+const secondaryLink = `relative z-10 mt-2 inline-flex h-11 w-fit items-center gap-2 text-sm font-medium text-mono-950 underline decoration-mono-400 underline-offset-4 transition-colors hover:decoration-accent-amber dark:text-mono-50 dark:decoration-mono-600 dark:hover:decoration-accent-amber ${focusRing}`;
 // Makes the whole card clickable while keeping a single link for screen readers.
 const stretchedLink = "after:absolute after:inset-0 focus-visible:outline-none";
 const cardFocus =
@@ -135,7 +195,7 @@ function Highlight({ text }: { text: string }) {
   );
 }
 
-function FeaturedProject({ project, priority }: { project: (typeof featuredProjects)[number]; priority: boolean }) {
+function FeaturedProject({ project, priority }: { project: FeaturedProjectData; priority: boolean }) {
   return (
     <article
       id={slugify(project.title)}
@@ -154,7 +214,7 @@ function FeaturedProject({ project, priority }: { project: (typeof featuredProje
 
       <div className="mt-5 flex items-baseline justify-between gap-4">
         <h3 className="font-display text-2xl text-mono-950 dark:text-mono-50">
-          <a href={project.repo} target="_blank" rel="noopener noreferrer" className={stretchedLink}>
+          <a href={project.href} target="_blank" rel="noopener noreferrer" className={stretchedLink}>
             {project.title}
           </a>
         </h3>
@@ -165,14 +225,15 @@ function FeaturedProject({ project, priority }: { project: (typeof featuredProje
         <Highlight text={project.highlights[0]} />
       </p>
       {project.download && (
-        <a
-          href={project.download}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`relative z-10 mt-2 inline-flex h-11 w-fit items-center gap-2 text-sm font-medium text-mono-950 underline decoration-mono-400 underline-offset-4 transition-colors hover:decoration-accent-amber dark:text-mono-50 dark:decoration-mono-600 dark:hover:decoration-accent-amber ${focusRing}`}
-        >
+        <a href={project.download} target="_blank" rel="noopener noreferrer" className={secondaryLink}>
           <Download className="h-4 w-4" aria-hidden />
           Get the extension
+        </a>
+      )}
+      {project.website && (
+        <a href={project.website} target="_blank" rel="noopener noreferrer" className={secondaryLink}>
+          <Globe className="h-4 w-4" aria-hidden />
+          Visit the website
         </a>
       )}
     </article>
@@ -202,7 +263,7 @@ function ProjectRow({ project }: { project: (typeof moreProjects)[number] }) {
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Bolo AI, CaseLens, CodeLoom Explorer, SyncMind and more apps and extensions by Roshan Lal Yogi.",
+  description: "Pannier, SRM Campus Walk, Bolo AI, CaseLens and more apps, extensions and web projects by Roshan Lal Yogi.",
 };
 
 export default function ProjectsPage() {
@@ -210,7 +271,7 @@ export default function ProjectsPage() {
     <div className="mx-auto max-w-6xl px-6 py-10 md:px-12 md:py-16">
       <main>
         <PageHeader title="Projects" accent="amber">
-          Four projects I&apos;d show you first, then everything else.
+          Six projects I&apos;d show you first, then everything else.
         </PageHeader>
 
         <section aria-labelledby="featured-heading">
