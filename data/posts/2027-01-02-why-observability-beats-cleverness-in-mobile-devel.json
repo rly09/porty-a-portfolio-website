@@ -1,0 +1,61 @@
+{
+  "id": 73,
+  "title": "Why Observability Beats Cleverness in Mobile Development",
+  "excerpt": "When the app is down, your users don't care about your clever architecture. They care that it works. Observability is the foundation of that trust.",
+  "date": "January 2, 2027",
+  "content": [
+    {
+      "type": "p",
+      "text": "I have lost count of the hours I have spent staring at a crash stack trace, trying to guess why a screen froze for exactly 300 milliseconds. The code was full of abstractions, dependency injection, and a state management pattern that made sense on paper. But nothing told me which layer was actually responsible for the jank."
+    },
+    {
+      "type": "h3",
+      "text": "The Allure of Clever Solutions"
+    },
+    {
+      "type": "p",
+      "text": "Every developer has a moment where a clever hack feels like the pinnacle of engineering. Maybe it's a custom widget that memoizes itself in a non-obvious way, or a service locator that replaces a dozen constructor parameters. I have written such code, and I have shipped it. The problem is that cleverness optimizes for the moment you write it, not for the moment you debug it."
+    },
+    {
+      "type": "p",
+      "text": "Clever code hides cause and effect. When something breaks, you need to see the flow of data through the system. Without that visibility, you are not debugging; you are guessing. And guessing is how technical debt gets its foot in the door."
+    },
+    {
+      "type": "h3",
+      "text": "What Observability Actually Gives You"
+    },
+    {
+      "type": "p",
+      "text": "Observability is not about adding a logging framework for the sake of it. It is about being able to answer three questions when something goes wrong: What was the app doing? Where did it fail? And what changed just before the failure?"
+    },
+    {
+      "type": "p",
+      "text": "In one of my projects, a screen time tracker, users reported that the timer would reset unexpectedly. The UI looked fine, the logic seemed correct, but the underlying data was out of sync. The only way to find out was to add structured logs for the timer events and the database writes. After that, the root cause was obvious: a race condition between the local alarm and the sync job. That one small addition of observability saved me an entire day of confusion."
+    },
+    {
+      "type": "blockquote",
+      "text": "A system you can't observe is a system you can't fix.",
+      "author": "Roshan Lal Yogi"
+    },
+    {
+      "type": "h3",
+      "text": "Building Observability into the Workflow"
+    },
+    {
+      "type": "p",
+      "text": "Observability should not be a phase you add after development. It should be part of the daily rhythm. When I start building a new feature, I ask: how will I know if this works? For a voice assistant flow, I would add logs for each intent recognition and confirmation step. For a cross-platform app, I would instrument the API calls with request IDs so that a failure on the backend can be traced to the exact client action."
+    },
+    {
+      "type": "p",
+      "text": "This means writing logs that are useful, not noisy. It means choosing a structured logging format that can be searched later. It means using the debugging tools that already exist in your IDE, like breakpoints and the Flutter inspector, rather than relying solely on console output. The goal is to reduce the time between a user report and a root cause."
+    },
+    {
+      "type": "p",
+      "text": "I have also learned that observability extends beyond the app itself. When I build a Next.js backend for a Flutter frontend, I instrument the server with request tracing. That way, when a user action fails, I can see the full path: the Flutter app, the API gateway, the Python service, and the database query. It is not glamorous, but it is the difference between a one-hour debugging session and a one-week investigation."
+    },
+    {
+      "type": "p",
+      "text": "In the end, cleverness might get you to the code faster, but observability gets you to the answer. And in a field where requirements change and users are unpredictable, the ability to see what is happening is the most practical skill you can develop."
+    }
+  ]
+}
