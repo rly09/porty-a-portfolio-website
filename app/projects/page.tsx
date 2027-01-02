@@ -47,17 +47,17 @@ const featuredProjects: FeaturedProjectData[] = [
     href: "https://srm-campus-walk.vercel.app",
   },
   {
-    title: "Bolo AI",
+    title: "Farmaish",
     subtitle: "Voice assistant for Android",
-    summary: "Speak naturally and Gemini turns it into an action on your phone, from calls and alarms to WhatsApp messages and music.",
+    summary: "Ask out loud in English or Hindi and it opens apps, starts calls, finds music, sets reminders and sends messages.",
     highlights: [
-      "65% less time on routine phone tasks",
-      "75% more accurate than keyword-based voice triggers",
-      "40% faster from voice to action",
+      "Always asks before it sends a message",
+      "Everyday commands work without an AI key",
+      "Your own Gemini or Groq key adds questions and more commands",
     ],
-    tags: ["Flutter", "Gemini API", "Supabase", "Riverpod", "Hive"],
-    image: "/assets/boloai.png",
-    href: "https://github.com/rly09/boloai",
+    tags: ["Flutter", "Kotlin", "Gemini API", "Riverpod", "Hive"],
+    image: "/assets/farmaish-cover.jpg",
+    href: "https://github.com/rly09/farmaish",
   },
   {
     title: "CaseLens",
@@ -263,7 +263,7 @@ function ProjectRow({ project }: { project: (typeof moreProjects)[number] }) {
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Pannier, SRM Campus Walk, Bolo AI, CaseLens and more apps, extensions and web projects by Roshan Lal Yogi.",
+  description: "Pannier, SRM Campus Walk, Farmaish, CaseLens and more apps, extensions and web projects by Roshan Lal Yogi.",
 };
 
 export default function ProjectsPage() {

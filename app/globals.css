@@ -111,7 +111,7 @@ body {
 }
 
 /* Utilities */
-/* Briefly marks the item a deep link points at, such as /projects#bolo-ai. */
+/* Briefly marks the item a deep link points at, such as /projects#farmaish. */
 @utility target-flash {
   &:target::before {
     content: "";

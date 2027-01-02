@@ -19,20 +19,20 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
   {
     title: "Mobile apps",
     skills: [
-      { name: "Flutter", projects: ["Bolo AI", "CaseLens", "Career Verse"], moreProjects: 7, internships: ["Trucxo", "Spazorlabs"] },
+      { name: "Flutter", projects: ["Farmaish", "CaseLens", "Career Verse"], moreProjects: 7, internships: ["Trucxo", "Spazorlabs"] },
       { name: "Kotlin and Jetpack Compose", internships: ["Samsung R&D"] },
-      { name: "Riverpod", projects: ["Bolo AI", "ROT", "DaySutra"] },
+      { name: "Riverpod", projects: ["Farmaish", "ROT", "DaySutra"] },
       { name: "BLoC", projects: ["Mil", "Car Rental Luxury"] },
-      { name: "Offline storage with Hive", projects: ["Bolo AI", "DaySutra"] },
+      { name: "Offline storage with Hive", projects: ["Farmaish", "DaySutra"] },
       { name: "Home screen widgets", projects: ["DaySutra"] },
     ],
   },
   {
     title: "AI and machine learning",
     skills: [
-      { name: "Gemini API", projects: ["Bolo AI"] },
-      { name: "LLM integration", projects: ["Bolo AI", "SyncMind", "LedgerLens"] },
-      { name: "Prompt engineering", projects: ["Bolo AI", "SyncMind"] },
+      { name: "Gemini API", projects: ["Farmaish"] },
+      { name: "LLM integration", projects: ["Farmaish", "SyncMind", "LedgerLens"] },
+      { name: "Prompt engineering", projects: ["Farmaish", "SyncMind"] },
       { name: "MCP servers", projects: ["Pannier"] },
       { name: "NLP and semantic search", projects: ["CaseLens", "Pannier"] },
       { name: "Vector search", projects: ["CaseLens", "Chanakya"] },
@@ -58,7 +58,7 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
     skills: [
       { name: "Python", projects: ["Pannier", "LedgerLens", "Chennai House Prices"] },
       { name: "FastAPI", projects: ["CaseLens", "Chanakya", "LedgerLens"] },
-      { name: "Supabase", projects: ["Bolo AI", "Career Verse"], internships: ["Spazorlabs"] },
+      { name: "Supabase", projects: ["Career Verse"], internships: ["Spazorlabs"] },
       { name: "Firebase", projects: ["Mil"], internships: ["Trucxo"] },
       { name: "PostgreSQL", projects: ["LedgerLens"] },
       { name: "SQLite", projects: ["Pannier"] },

@@ -36,7 +36,7 @@ Experience: Research Intern at Samsung R&D Institute India (current); previously
 Core Technologies: Flutter, Kotlin, Jetpack Compose, Next.js, React, Supabase, Python, FastAPI, TypeScript, LLMs, VS Code Extensions, Scikit-learn.
 
 Projects in Portfolio:
-- Bolo AI: Voice assistant and device automation platform built with Flutter, Supabase, HiveDb, and Gemini API.
+- Farmaish (formerly Bolo AI): Voice assistant for Android in English and Hindi that opens apps, starts calls, sets reminders and sends messages after the user confirms them (Flutter, Kotlin, Riverpod, Hive, Gemini API, Groq).
 - CaseLens: Legal intelligence platform with semantic search over court judgments from 1950 to 2024 (Flutter, FastAPI, NLP, vector search).
 - CodeLoom Explorer: Privacy-first VS Code extension generating interactive 2D knowledge graphs of codebase dependencies (AST, React Flow).
 - Chanakya: Legal intelligence platform predicting legal outcomes using historical case data (Flutter, FastAPI, FAISS, Linear Regression).
