@@ -22,7 +22,9 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
       { name: "Flutter", projects: ["Bolo AI", "CaseLens", "Career Verse"], moreProjects: 7, internships: ["Trucxo", "Spazorlabs"] },
       { name: "Kotlin and Jetpack Compose", internships: ["Samsung R&D"] },
       { name: "Riverpod", projects: ["Bolo AI", "ROT", "DaySutra"] },
-      { name: "BLoC", projects: ["Mil"] },
+      { name: "BLoC", projects: ["Mil", "Car Rental Luxury"] },
+      { name: "Offline storage with Hive", projects: ["Bolo AI", "DaySutra"] },
+      { name: "Home screen widgets", projects: ["DaySutra"] },
     ],
   },
   {
@@ -32,10 +34,10 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
       { name: "LLM integration", projects: ["Bolo AI", "SyncMind", "LedgerLens"] },
       { name: "Prompt engineering", projects: ["Bolo AI", "SyncMind"] },
       { name: "MCP servers", projects: ["Pannier"] },
-      { name: "NLP and semantic search", projects: ["CaseLens"] },
+      { name: "NLP and semantic search", projects: ["CaseLens", "Pannier"] },
       { name: "Vector search", projects: ["CaseLens", "Chanakya"] },
       { name: "Computer vision", internships: ["Samsung R&D"] },
-      { name: "Python and scikit-learn", projects: ["Chennai House Prices"] },
+      { name: "Scikit-learn", projects: ["Chennai House Prices"] },
     ],
   },
   {
@@ -45,23 +47,30 @@ const skillGroups: { title: string; skills: Skill[] }[] = [
       { name: "VS Code extensions", projects: ["CodeLoom Explorer"] },
       { name: "Three.js", projects: ["SRM Campus Walk"] },
       { name: "React", projects: ["CodeLoom Explorer", "SyncMind", "LedgerLens"] },
-      { name: "TypeScript", projects: ["Pannier", "SyncMind"] },
+      { name: "Next.js", projects: ["LedgerLens"] },
+      { name: "TypeScript", projects: ["Pannier", "CodeLoom Explorer", "SyncMind"] },
+      { name: "JavaScript", projects: ["SRM Campus Walk", "Goal before Scroll"] },
+      { name: "Tailwind CSS", projects: ["CodeLoom Explorer", "SyncMind", "LedgerLens"] },
     ],
   },
   {
     title: "Backend and data",
     skills: [
+      { name: "Python", projects: ["Pannier", "LedgerLens", "Chennai House Prices"] },
+      { name: "FastAPI", projects: ["CaseLens", "Chanakya", "LedgerLens"] },
       { name: "Supabase", projects: ["Bolo AI", "Career Verse"], internships: ["Spazorlabs"] },
       { name: "Firebase", projects: ["Mil"], internships: ["Trucxo"] },
-      { name: "FastAPI", projects: ["CaseLens", "Chanakya", "LedgerLens"] },
+      { name: "PostgreSQL", projects: ["LedgerLens"] },
+      { name: "SQLite", projects: ["Pannier"] },
+      { name: "Docker", projects: ["LedgerLens"] },
       { name: "REST APIs, BLE and IoT", internships: ["Samsung R&D"] },
     ],
   },
 ];
 
 const otherSkills = [
-  "C++", "Dart", "JavaScript", "HTML", "CSS", "Next.js", "Node.js", "Flask", "MySQL", "MongoDB",
-  "Git and GitHub", "Android Studio", "VS Code", "Data structures and algorithms", "System design",
+  "C++", "Dart", "HTML", "CSS", "Node.js", "Flask", "MySQL", "MongoDB", "OpenCV", "pytest",
+  "Git and GitHub", "GitHub Actions", "Android Studio", "VS Code", "Data structures and algorithms", "System design",
 ];
 
 const linkStyle =

@@ -151,7 +151,7 @@ const moreProjects = [
   {
     title: "Car Rental Luxury",
     description: "Book and manage luxury car rentals from one app.",
-    tags: ["Flutter", "Riverpod"],
+    tags: ["Flutter", "BLoC"],
     image: "/assets/carrentalluxary.png",
     repo: "https://github.com/rly09/car-rental-luxury",
   },
